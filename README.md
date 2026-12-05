@@ -1,4 +1,4 @@
-# Controle ESP32-C3 em 3D
+# Controle ESP32-C3 em 3D(comunica)
 
 Visualizador 3D interativo de um controle sem fio com ESP32-C3 SuperMini: câmera livre, vista explodida e ficha técnica de cada componente.
 ## Componentes
