@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do Controle USB</title>
+<style>
+  :root { --bg:#f6f7f9; --fg:#1b1f24; --card:#fff; --line:#d5d9e0; --ok:#1f9d55; --bad:#c53030; --acc:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111418; --fg:#e6e8eb; --card:#1b1f24; --line:#333a44; --ok:#3ccf7a; --bad:#f06262; --acc:#60a5fa; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px; }
+  h1 { font-size:22px; margin:0 0 12px; }
+  h2 { font-size:16px; margin:0 0 8px; }
+  #status { font-weight:600; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .stick { position:relative; width:200px; height:200px; margin:8px auto; border:2px solid var(--line); border-radius:50%; }
+  .stick::before, .stick::after { content:""; position:absolute; background:var(--line); }
+  .stick::before { left:50%; top:0; bottom:0; width:1px; }
+  .stick::after { top:50%; left:0; right:0; height:1px; }
+  #dot { position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; left:50%; top:50%; border-radius:50%; background:var(--acc); }
+  .nums { text-align:center; font-family:ui-monospace, monospace; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { min-width:56px; padding:8px 10px; text-align:center; border:1px solid var(--line); border-radius:8px; font-family:ui-monospace, monospace; }
+  .btn.on { background:var(--ok); color:#fff; border-color:var(--ok); }
+  ul { margin:0; padding-left:20px; }
+  #log { font-family:ui-monospace, monospace; font-size:13px; max-height:160px; overflow:auto; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Teste do Controle via cabo USB</h1>
+  <div class="card"><button id="btnConectarControle" style="font:inherit;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer">Conectar controle (USB)</button>
+  <p style="font-size:13px;margin:8px 0 0">Feche o Monitor Serial do VS Code antes. Na janela do Chrome, escolha a porta do ESP32-C3 (ttyACM0).</p></div>
+
+  <div class="card">
+    <div id="status" class="bad">Nenhum controle detectado. Clique em "Conectar controle (USB)".</div>
+    <div id="nome" style="font-size:13px; opacity:.8"></div>
+  </div>
+
+  <div class="card">
+    <h2>Joystick (eixos 0 e 1)</h2>
+    <div class="stick"><div id="dot"></div></div>
+    <div class="nums" id="eixos">X = 0.00 &nbsp; Y = 0.00</div>
+  </div>
+
+  <div class="card">
+    <h2>Botões</h2>
+    <div class="btns" id="btns"></div>
+    <p style="font-size:13px; margin:8px 0 0">O clique do joystick (SW) acende os botões 10 e 11 (L3 e R3).</p>
+  </div>
+
+  <div class="card">
+    <h2>Checklist</h2>
+    <ul>
+      <li id="c1">○ Controle detectado</li>
+      <li id="c2">○ Em repouso, X e Y ficam perto de 0</li>
+      <li id="c3">○ X chegou perto de -1 e de +1</li>
+      <li id="c4">○ Y chegou perto de -1 e de +1</li>
+      <li id="c5">○ Botão SW registrado</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Eventos</h2>
+    <div id="log"></div>
+  </div>
+</main>
+<script>
+(function () {
+  // O clique do joystick (SW) vira os botões 10 (L3) e 11 (R3) do gamepad.
+  // O site já aceita esses botões como "selecionar".
+  const INDICES_BOTAO_SW = [10, 11];
+  const TOTAL_BOTOES = 12;
+
+  const botoes = Array.from({ length: TOTAL_BOTOES }, () => ({ pressed: false, touched: false, value: 0 }));
+  const padSerial = {
+    id: 'Roda de Palavras (USB Serial)',
+    index: 0,
+    connected: false,
+    mapping: '',
+    timestamp: 0,
+    axes: [0, 0, 0, 0],
+    buttons: botoes,
+  };
+
+  const getGamepadsOriginal = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : () => [];
+  navigator.getGamepads = function () {
+    const reais = Array.from(getGamepadsOriginal()).filter(Boolean);
+    return padSerial.connected ? [padSerial, ...reais] : reais;
+  };
+
+  function processarLinha(linha) {
+    const partes = linha.trim().split(',');
+    if (partes.length !== 4 || partes[0] !== 'J') return;
+    const x = parseInt(partes[1], 10) / 1000;
+    const y = parseInt(partes[2], 10) / 1000;
+    const sw = partes[3] === '1';
+    if (Number.isNaN(x) || Number.isNaN(y)) return;
+
+    padSerial.axes[0] = x;
+    padSerial.axes[1] = y;
+    INDICES_BOTAO_SW.forEach(i => {
+      botoes[i].pressed = sw;
+      botoes[i].touched = sw;
+      botoes[i].value = sw ? 1 : 0;
+    });
+    padSerial.timestamp = performance.now();
+  }
+
+  async function conectar() {
+    if (!('serial' in navigator)) {
+      alert('Este navegador não tem Web Serial. Use o Chrome ou o Edge.');
+      return;
+    }
+    let porta;
+    try {
+      porta = await navigator.serial.requestPort();
+      await porta.open({ baudRate: 115200 });
+      // Evita que o ESP32-C3 reinicie ao abrir a porta
+      await porta.setSignals({ dataTerminalReady: true, requestToSend: false });
+    } catch (e) {
+      alert('Não foi possível abrir a porta: ' + e.message +
+            '\nFeche o Monitor Serial do VS Code e tente de novo.');
+      return;
+    }
+
+    padSerial.connected = true;
+    window.dispatchEvent(Object.assign(new Event('gamepadconnected'), { gamepad: padSerial }));
+    window.dispatchEvent(new CustomEvent('controleserial', { detail: 'conectado' }));
+
+    const leitor = porta.readable.pipeThrough(new TextDecoderStream()).getReader();
+    let resto = '';
+    try {
+      while (true) {
+        const { value, done } = await leitor.read();
+        if (done) break;
+        resto += value;
+        const linhas = resto.split('\n');
+        resto = linhas.pop();
+        linhas.forEach(processarLinha);
+      }
+    } catch (e) {
+      // cabo desconectado ou placa reiniciada
+    } finally {
+      padSerial.connected = false;
+      padSerial.axes[0] = padSerial.axes[1] = 0;
+      INDICES_BOTAO_SW.forEach(i => { botoes[i].pressed = false; });
+      window.dispatchEvent(Object.assign(new Event('gamepaddisconnected'), { gamepad: padSerial }));
+      window.dispatchEvent(new CustomEvent('controleserial', { detail: 'desconectado' }));
+      try { leitor.releaseLock(); await porta.close(); } catch (e) {}
+    }
+  }
+
+  window.conectarControleSerial = conectar;
+  function ligarBotao() {
+    const btn = document.getElementById('btnConectarControle');
+    if (btn) btn.addEventListener('click', conectar);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ligarBotao);
+  } else {
+    ligarBotao();
+  }
+})();
+</script>
+<script>
+  const $ = id => document.getElementById(id);
+  const visto = { xMin:0, xMax:0, yMin:0, yMax:0, botao:false, repouso:false };
+  let anterior = [];
+
+  function log(t) {
+    const h = new Date().toLocaleTimeString();
+    $('log').textContent = `[${h}] ${t}\n` + $('log').textContent;
+  }
+  function marcar(id, ok) {
+    const el = $(id);
+    el.textContent = (ok ? '✓ ' : '○ ') + el.textContent.slice(2);
+    el.className = ok ? 'ok' : '';
+  }
+
+  window.addEventListener('gamepadconnected', e => log(`Conectado: ${e.gamepad.id}`));
+  window.addEventListener('gamepaddisconnected', e => log(`Desconectado: ${e.gamepad.id}`));
+
+  function frame() {
+    const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+    const pad = pads[0];
+    if (!pad) {
+      $('status').textContent = 'Nenhum controle detectado. Clique em "Conectar controle (USB)".';
+      $('status').className = 'bad';
+      requestAnimationFrame(frame);
+      return;
+    }
+    $('status').textContent = 'Controle detectado ✓';
+    $('status').className = 'ok';
+    $('nome').textContent = pad.id;
+    marcar('c1', true);
+
+    const x = pad.axes[0] || 0, y = pad.axes[1] || 0;
+    $('eixos').innerHTML = `X = ${x.toFixed(2)} &nbsp; Y = ${y.toFixed(2)}`;
+    $('dot').style.left = (50 + x * 45) + '%';
+    $('dot').style.top = (50 + y * 45) + '%';
+
+    if (Math.abs(x) < 0.05 && Math.abs(y) < 0.05) visto.repouso = true;
+    visto.xMin = Math.min(visto.xMin, x); visto.xMax = Math.max(visto.xMax, x);
+    visto.yMin = Math.min(visto.yMin, y); visto.yMax = Math.max(visto.yMax, y);
+    marcar('c2', visto.repouso);
+    marcar('c3', visto.xMin < -0.9 && visto.xMax > 0.9);
+    marcar('c4', visto.yMin < -0.9 && visto.yMax > 0.9);
+
+    const box = $('btns');
+    if (box.children.length !== pad.buttons.length) {
+      box.innerHTML = pad.buttons.map((_, i) => `<div class="btn" id="b${i}">${i}</div>`).join('');
+    }
+    pad.buttons.forEach((b, i) => {
+      $('b' + i).classList.toggle('on', b.pressed);
+      if (b.pressed && !anterior[i]) { log(`Botão índice ${i} pressionado`); visto.botao = true; }
+      anterior[i] = b.pressed;
+    });
+    marcar('c5', visto.botao);
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
