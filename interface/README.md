@@ -19,6 +19,7 @@ Opção 1: abrir o `index.html` direto no navegador.
 Opção 2, recomendada: usar um servidor local.
 
 ```sh
+cd interface
 python3 -m http.server 8000
 ```
 
@@ -49,9 +50,9 @@ Depois abrir http://127.0.0.1:8000/. O parâmetro `?abertura=0` pula a tela de a
 
 ## Publicação no Render
 
-O arquivo `render.yaml` publica o protótipo no [Render](https://render.com) como site estático, sem custo. Só `index.html`, `pictogramas.js`, `img/` e `docs/` vão para o ar; os testes ficam de fora.
+O arquivo [`render.yaml`](../render.yaml), na raiz do repositório, publica o protótipo no [Render](https://render.com) como site estático, sem custo. Só `index.html`, `pictogramas.js`, `img/` e `docs/` vão para o ar; os testes ficam de fora.
 
-1. Abra https://render.com/deploy?repo=https://github.com/Maykilovyz/interface-comunica e entre com a conta do GitHub.
+1. Abra https://render.com/deploy?repo=https://github.com/Maykilovyz/comunica e entre com a conta do GitHub.
 2. Confirme a criação do serviço `interface-comunica`.
 
 A cada `git push` na `main`, o Render publica a nova versão sozinho.
@@ -63,7 +64,7 @@ A bateria fica em `tests/bateria/`. Ela usa o Chrome sem janela (headless), cont
 Primeiro, com o servidor da seção "Como abrir" rodando em http://127.0.0.1:8000/:
 
 ```sh
-cd tests/bateria
+cd interface/tests/bateria
 node fluxos.mjs                                  # 25 fluxos completos
 node sweep.mjs out/sweep.json                    # 2.160 telas (36 estados × perfis, temas, letras e tamanhos)
 node resumo.mjs out/sweep.json --max=0           # resumo da varredura

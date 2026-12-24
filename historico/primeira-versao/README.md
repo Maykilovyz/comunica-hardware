@@ -8,7 +8,7 @@ só renomeou `app.html` para `index.html`. O histórico até aqui foi mantido.
 Repositório original: https://github.com/claradeaquinno/JOGO-COMUNICA
 
 Versão atual, com controle de joystick USB:
-https://github.com/Maykilovyz/servidor-local-controle-comunica
+[`app-com-controle/`](../../app-com-controle/)
 
 ## Como abrir
 

@@ -41,5 +41,5 @@ Um gamepad comum também funciona.
   orientação e a calibração.
 - `navegacao_controle.js`: navegação pela tela e roda de palavras.
 - `iniciar-controle.sh`: liga tudo com um clique.
-- `firmware/`: código da placa (PlatformIO). Envia linhas `J,x,y,sw` a
-  115200 baud. Para gravar: `pio run -t upload` dentro de `firmware/`.
+- `controle/firmware/cabo/`, na raiz do repositório: código da placa (PlatformIO). Envia linhas `J,x,y,sw` a
+  115200 baud. Para gravar: `pio run -t upload` dentro dessa pasta.

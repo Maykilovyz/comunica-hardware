@@ -1,4 +1,4 @@
-# Comunica — versão light
+# Comunica: versão light
 
 Versão do Comunica para rodar num mini computador (Raspberry Pi), sem internet.
 Os dois perfis continuam: Sênior (`index.html`) e Júnior (`infantil.html`).
@@ -15,7 +15,7 @@ Os dois perfis continuam: Sênior (`index.html`) e Júnior (`infantil.html`).
 | Gemini | `server.js` (Node) + chave + internet | **IA local opcional** (llama.cpp ou outro servidor compatível com a API da OpenAI), no próprio aparelho ou numa placa separada. Sem ela, o teclado usa as sugestões prontas |
 | Servidores | `server.js` (Node) + `servidor_controle.py` | **um só**: `servidor_light.py` (site + joystick + voz + IA) |
 
-Arquivos novos: `light.js`, `servidor_light.py`, `VERSAO-LIGHT.md`.
+Arquivos novos: `light.js`, `servidor_light.py`.
 O `light.js` não muda a lógica do app: ele só intercepta `speechSynthesis` para
 mandar a fala ao Piper, e acrescenta um CSS que desliga os efeitos.
 
@@ -74,3 +74,12 @@ Nenhum desses números foi medido ainda: testar na placa antes de comprar vária
 - `/api/gemini` foi testado com um servidor falso que imita o llama.cpp.
 - Não testado ainda: Raspberry Pi de verdade, joystick ESP32 e um modelo de IA real.
 - Já faltava no main: `assets/imagens/imagens-outrastelas.png` (fundo do carrossel e do teclado no Júnior).
+
+## Mais detalhes
+
+- [Hardware recomendado](docs/HARDWARE.md) · [Componentes comparados](docs/COMPONENTES-COMPARATIVO.md) · [Outras placas](docs/PLACAS-ALTERNATIVAS.md)
+- [Simulação de Raspberry Pi](docs/SIMULACAO-RASPBERRY.md) · [Joystick](docs/CONTROLE-JOYSTICK.md) · [Gemini](docs/CONFIGURAR-GEMINI.md)
+
+## Origem
+
+Cópia adaptada do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA), de claradeaquinno, Felipe Braga e Tayssa Beatriz.

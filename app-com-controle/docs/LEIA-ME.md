@@ -2,16 +2,15 @@
 
 ## O que tem em cada pasta
 
-- `site/`: o site Comunica, com o controle já integrado.
+- `app-com-controle/` (esta): o site Comunica, com o controle já integrado.
   - `servidor_controle.py`: liga o site em http://localhost:8000 e lê a placa pelo USB.
   - `iniciar-controle.sh`: liga tudo com um clique (servidor + navegador).
   - `controle_serial.js`: faz o site enxergar a placa como um controle
     (orientação das direções e botão "Calibrar direções").
   - `navegacao_controle.js`: navegação pela tela, roda de palavras e menu.
-- `firmware/`: código do ESP32-C3 (projeto PlatformIO).
-  - `versoes-antigas/`: versões anteriores do código, só para consulta.
-- `backups/`: cópias de segurança feitas durante as mudanças.
-- `docs/`: este arquivo e o `CONFIGURAR-GEMINI.md`.
+  - `docs/`: este arquivo e o `CONFIGURAR-GEMINI.md`.
+- `controle/firmware/cabo/`: código do ESP32-C3 (projeto PlatformIO).
+- `controle/firmware/versoes-antigas/`: versões anteriores do código, só para consulta.
 
 ## Ligação da placa (ESP32-C3 SuperMini)
 
@@ -29,9 +28,9 @@ O VRx e o VRy precisam ficar nos GPIO 0 a 4, os únicos com leitura analógica.
 
 1. Ligue a placa no cabo USB e deixe o joystick solto por 1 segundo
    (é quando ela mede o centro).
-2. Rode `site/iniciar-controle.sh` (ou o atalho "Roda de Palavras"). Ele liga o
+2. Rode `iniciar-controle.sh` (ou o atalho "Roda de Palavras"). Ele liga o
    servidor e abre o site.
-   Sem o atalho: dentro de `site/`, rode `python3 servidor_controle.py` e abra
+   Sem o atalho: dentro de `app-com-controle/`, rode `python3 servidor_controle.py` e abra
    http://localhost:8000 no Edge ou no Chrome.
 3. O botão no canto de baixo deve mostrar "Controle conectado".
 4. Para desligar, feche a janela do terminal (ou Ctrl+C).
@@ -68,7 +67,7 @@ Se o site parecer desatualizado, aperte Ctrl+Shift+R.
 
 1. Pare o servidor (feche a janela do atalho), porque só um programa pode usar
    a porta USB por vez. Feche também o Monitor Serial do VS Code.
-2. Dentro de `firmware/`, rode `pio run -t upload` (ou o botão Upload do
+2. Dentro de `controle/firmware/cabo/`, rode `pio run -t upload` (ou o botão Upload do
    PlatformIO no VS Code).
 3. Ligue o servidor de novo.
 

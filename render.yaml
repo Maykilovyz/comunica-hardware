@@ -4,7 +4,7 @@ services:
   - type: web
     name: interface-comunica
     runtime: static
-    buildCommand: rm -rf dist && mkdir dist && cp -r index.html pictogramas.js img docs dist/
+    buildCommand: rm -rf dist && mkdir dist && cd interface && cp -r index.html pictogramas.js img docs ../dist/
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
     headers:
