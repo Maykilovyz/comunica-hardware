@@ -30,44 +30,51 @@ LETRAS = dict(a="á", b="bê", c="cê", d="dê", e="é", f="éfe", g="gê", h="a
 NUMEROS = "zero um dois três quatro cinco seis sete oito nove".split()
 
 PARA = {"casa": "para casa", "escola": "para a escola", "quarto": "para o quarto", "hospital": "para o hospital",
-        "parque": "ao parque", "banheiro": "ao banheiro"}
+        "parque": "ao parque", "banheiro": "ao banheiro", "rua": "para a rua", "mercado": "ao mercado", "trabalho": "para o trabalho"}
 QUEM = {"mãe": "a minha mãe", "pai": "o meu pai", "amigo": "o meu amigo", "professor": "o professor", "médico": "o médico",
         "enfermeiro": "o enfermeiro", "família": "a minha família", "mamãe": "a mamãe", "papai": "o papai", "vovó": "a vovó",
-        "vovô": "o vovô", "professora": "a professora"}
+        "vovô": "o vovô", "professora": "a professora", "irmão": "o meu irmão", "irmã": "a minha irmã"}
 JUNTO = {"abraço": "um abraço", "colo": "colo"}
+COISAS = {"celular": "o celular", "televisão": "a televisão", "óculos": "os meus óculos", "cobertor": "o cobertor", "travesseiro": "o travesseiro",
+          "roupa": "a minha roupa", "cadeira": "a cadeira", "ventilador": "o ventilador", "remédio": "o remédio"}  # "quero o celular", "preciso do celular"
+FAZER = {"xixi": "fazer xixi", "cocô": "fazer cocô"}
 VERBOS = {"brincar", "passear", "ouvir música", "assistir", "desenhar", "dormir", "comer", "sair", "descansar", "jogar",
-          "tomar banho", "ler um livro"}
-COMIDAS = ["Pão", "Fruta", "Suco", "Leite", "Maçã", "Banana", "Café", "Arroz", "Água"]
+          "tomar banho", "ler um livro", "ler", "conversar", "deitar", "sentar", "dançar", "ficar sozinho", "ficar sozinha"}
+COMIDAS = ["Pão", "Fruta", "Suco", "Leite", "Maçã", "Banana", "Café", "Arroz", "Feijão", "Carne", "Doce", "Água"]
 PESSOAS, LUGARES = "Mãe Pai Amigo Professor Médico Enfermeiro Família".split(), ["Casa", "Escola", "Quarto", "Hospital", "Parque", "Banheiro"]
+RUA = ["Rua", "Mercado", "Trabalho"]
+CUIDADOS = ["Tomar banho", "Escovar os dentes", "Trocar de roupa", "Sentar", "Deitar", "Levantar"]
+OBJETOS = ["Celular", "Televisão", "Óculos", "Cobertor", "Travesseiro", "Roupa", "Cadeira", "Ventilador"]
 EXTRAS = {  # o que a pessoa pode pegar nas categorias, além do que o app sugere
-    "quero": COMIDAS + PESSOAS + LUGARES + ["Remédio", "Ajuda", "Mais", "Mudar de posição"],
+    "quero": COMIDAS + PESSOAS + LUGARES + RUA + CUIDADOS + OBJETOS + ["Remédio", "Ajuda", "Mais", "Jogar", "Ler"],
     "quer": COMIDAS + ["Banheiro", "Dormir", "Descansar", "Ouvir música", "Assistir", "Desenhar", "Ajuda", "Mais"],
-    "preciso": COMIDAS + PESSOAS + LUGARES + ["Dormir", "Comer", "Sair"],
-    "gosto": COMIDAS[:-1] + PESSOAS + ["Dormir", "Comer", "Sair"],
+    "preciso": COMIDAS + PESSOAS + LUGARES + CUIDADOS + OBJETOS + ["Dormir", "Comer", "Sair", "Conversar", "Ficar sozinho"],
+    "gosto": COMIDAS[:-1] + PESSOAS + ["Dormir", "Comer", "Sair", "Conversar", "Jogar", "Ler", "Ficar sozinho"],
     "gosta": COMIDAS[:-1] + ["Dormir", "Desenhar", "Sair"],
-    "vou": LUGARES + ["Comer", "Brincar", "Descansar"],
-    "estou": ["Bravo", "Brava"], "está": ["Com dor", "Com fome", "Com sede", "Com medo", "Com frio", "Com calor"],
+    "vou": LUGARES + RUA + CUIDADOS + ["Comer", "Brincar", "Descansar", "Assistir", "Conversar", "Ler"], "está": ["Com dor", "Com fome", "Com sede", "Com medo", "Com frio", "Com calor"],
 }
-COMIDAS_INF = ["Suco", "Leite", "Fruta", "Pão", "Banana", "Maçã", "Comida", "Água"]
-PESSOAS_INF = ["Mamãe", "Papai", "Vovó", "Vovô", "Amigo", "Professora"]
+COMIDAS_INF = ["Suco", "Leite", "Fruta", "Pão", "Banana", "Maçã", "Comida", "Biscoito", "Sorvete", "Doce", "Água"]
+PESSOAS_INF = ["Mamãe", "Papai", "Vovó", "Vovô", "Irmão", "Irmã", "Amigo", "Professora"]
+CUIDADOS_INF = ["Tomar banho", "Escovar os dentes", "Trocar de roupa", "Xixi", "Cocô"]
+BRINQUEDOS = ["Bola", "Boneca", "Carrinho", "Celular", "Dançar"]
 EXTRAS_INF = {
-    "quero": COMIDAS_INF + PESSOAS_INF + LUGARES + ["Remédio", "Ajuda", "Mais", "Descansar", "Jogar", "Ler um livro", "Tomar banho", "Sair"],
+    "quero": COMIDAS_INF + PESSOAS_INF + LUGARES + ["Remédio", "Ajuda", "Mais", "Descansar", "Jogar", "Ler um livro", "Sair"] + CUIDADOS_INF + BRINQUEDOS,
     "quer": COMIDAS_INF + ["Dormir", "Descansar", "Ouvir música", "Assistir", "Jogar", "Ler um livro", "Colo", "Abraço", "Ajuda", "Mais"],
-    "preciso": COMIDAS_INF + PESSOAS_INF + LUGARES + ["Descansar", "Tomar banho", "Abraço", "Sair"],
-    "gosto": COMIDAS_INF + PESSOAS_INF + ["Dormir", "Jogar", "Ler um livro", "Tomar banho", "Colo", "Abraço", "Escola"],
+    "preciso": COMIDAS_INF + PESSOAS_INF + LUGARES + CUIDADOS_INF + ["Descansar", "Abraço", "Sair"],
+    "gosto": COMIDAS_INF + PESSOAS_INF + ["Dormir", "Jogar", "Ler um livro", "Tomar banho", "Colo", "Abraço", "Escola", "Dançar", "Bola", "Boneca"],
     "gosta": COMIDAS_INF + ["Dormir", "Assistir", "Jogar", "Ler um livro", "Colo", "Abraço"],
     "vou": LUGARES + ["Descansar", "Desenhar", "Tomar banho", "Jogar", "Assistir", "Ouvir música", "Ler um livro", "Sair"],
-    "estou": ["Bem", "Cansado", "Cansada"], "está": ["Com dodói", "Com fome", "Com sede", "Com sono", "Com medo", "Cansado", "Cansada"],
+    "está": ["Com dodói", "Com fome", "Com sede", "Com sono", "Com medo", "Cansado", "Cansada"],
     "oi": ["Vovó", "Vovô"],
 }
 INTERFACE = """Falar|Mais palavras|Mais|Apagar|Frases|Menu|Voltar|Prontas|Guardadas|Guardar a atual|Apagar uma|Qual apagar?|
 Pôr na frase|Ouvir|Guardar|Espaço|Escrever|Letras|Desafio|Fazer desafio|Outro desafio|Limpar a frase|Ajustes|Tela|Voz|Controle|Ajuda|
-Testar o controle|Trocar versão|Versão adulta|Versão infantil|Meu Guri|Minhas palavras|muito bem|tente outra palavra|acento""".replace("\n", "").split("|")
+Testar o controle|Chamar alguém|Trocar versão|Versão adulta|Versão infantil|Meu Guri|Minhas palavras|muito bem|tente outra palavra|acento""".replace("\n", "").split("|")
 AJUSTES = {"Voz": "De criança|De adulto", "Cores": "Escuras|Claras", "Escolher palavras": "Roda de 8|Roda de 4|Prancha|Carrossel",
            "Figuras nas palavras": "Não|Sim", "Quem fala diz": "obrigado|obrigada",
            "Falar cada palavra": "Não|Sim", "Ler ao passar": "Não|Sim", "Completar a frase": "Não|Sim",
            "Varredura": "Desligada|Muito lenta|Lenta|Média|Rápida", "Confirmar com": "A B X Y|Só o A|Qualquer botão",
-           "Joystick segurado": "Anda 1 vez|Continua", "Pausa ao confirmar": "Nenhuma|Curta|Média|Longa"}
+           "Frases rápidas": "Fixas|Aprendem", "Joystick segurado": "Anda 1 vez|Continua", "Pausa ao confirmar": "Nenhuma|Curta|Média|Longa"}
 # Não aparecem como sugestão (mas são faladas, se a pessoa escrever tudo).
 SEM_SUGERIR = set("""merda merdas porra caralho puta putas puto putos foder fode foda fodido fodida foda-se fodeu buceta boceta cu cuzão
 bosta bostas cacete viado viados vadia vadias vagabunda vagabundo vagabundos cona rabo pau pinto piroca bunda bundas cagar cagada mijar
@@ -82,7 +89,8 @@ def chave(s):
 
 
 def ler_vocabulario(caminho):
-    cat, dep, frases, desafios, atual, tipo = {}, {}, [], [], None, None
+    """(categorias, sugestões, frases, desafios, soltas): soltas são as respostas, as frases rápidas e o que a campainha diz."""
+    cat, dep, frases, desafios, soltas, atual, tipo = {}, {}, [], [], {}, None, None
     for linha in pathlib.Path(caminho).read_text(encoding="utf-8-sig").splitlines():
         linha = linha.strip()
         if not linha or linha.startswith("#"):
@@ -93,17 +101,26 @@ def ler_vocabulario(caminho):
             atual = {"categoria": cat, "depois": dep}.get(tipo, {}).setdefault(nome.lower() if tipo == "depois" else nome, [])
             continue
         p = [x.strip() for x in linha.split("|")] + ["", "", ""]
-        if tipo in ("categoria", "depois"):
+        if tipo in ("respostas", "rapidas", "chamar"):
+            soltas.setdefault(tipo, []).append((p[0], p[2]))
+        elif tipo in ("categoria", "depois"):
             atual.append((p[0], p[2]))
         elif tipo == "frases":
             frases.append((p[0], p[2] or p[0], p[3]))
         elif tipo == "desafios":
             desafios.append((p[0], [a.strip() for a in p[2].split(",")]))
-    return cat, dep, frases, desafios
+    return cat, dep, frases, desafios, soltas
+
+
+def sugeridas(dep, palavra):
+    """Igual a dados_depois() do programa, menos a lista "*": "Não quero" sugere o mesmo que "quero"."""
+    return dep.get(re.sub("^não ", "", palavra.lower()))
 
 
 def completa(palavras):
     """["Eu","Quero","Banheiro","Por favor"] -> "Eu quero ir ao banheiro, por favor." """
+    palavras = [p for x in palavras for p in (["Não", x[4:]] if x.lower().startswith("não ") else [x])]
+    pergunta = palavras[0].lower() in ("você", "pode") and len(palavras) > 1
     s, antes = "", ""
     for i, original in enumerate(palavras):
         p = t = original.lower().rstrip("?")
@@ -111,29 +128,33 @@ def completa(palavras):
             t = "ir " + PARA[p]
         elif antes == "vou" and p in PARA:
             t = PARA[p]
+        elif p in FAZER:
+            t = FAZER[p]
         elif antes in ("quero", "quer"):
-            t = QUEM.get(p) or JUNTO.get(p) or ("o remédio" if p == "remédio" else p)
+            t = "assistir televisão" if p == "televisão" else QUEM.get(p) or JUNTO.get(p) or COISAS.get(p) or p
         elif antes in ("preciso", "gosto", "gosta"):
-            if p in QUEM:
-                t = "d" + QUEM[p]
+            if p in QUEM or p in COISAS:
+                t = "d" + (QUEM.get(p) or COISAS[p])
             elif p == "você":
                 t = "de você"
             elif p in JUNTO:
                 t = "de " + JUNTO[p]
             elif p == "escola":
                 t = "da escola"
-            elif p == "remédio":
-                t = "do remédio"
-            elif antes != "preciso" and p in VERBOS or p in map(str.lower, COMIDAS + ["Comida"]) or p == "ajuda":
+            elif antes != "preciso" and p in VERBOS or p in map(str.lower, COMIDAS + COMIDAS_INF + BRINQUEDOS[:3]) or p == "ajuda":
                 t = "de " + p
+        elif p == "me virar":
+            t = "me virar de lado"
+        if pergunta and p in ("obrigado", "obrigada"):
+            return s[0].upper() + s[1:] + "? " + p.capitalize() + "."
         virgula = p in ("por favor", "obrigado", "obrigada") or (i == 1 and antes in ("sim", "oi", "tchau"))
         s += (", " if virgula else " ") * bool(s) + t
         antes = p
-    fim = {"você": "?", "oi": "!"}.get(palavras[0].lower(), ".") if len(palavras) > 1 else "."
+    fim = "?" if pergunta else "!" if palavras[0].lower() == "oi" and len(palavras) > 1 else "."
     return s[0].upper() + s[1:] + fim
 
 
-def frases_provaveis(dep, extras):
+def frases_provaveis(dep, extras, na_hora=()):
     achadas = {}
     fim = dep["*"]
 
@@ -143,7 +164,8 @@ def frases_provaveis(dep, extras):
         if len(caminho) >= 6:
             return
         ultima = caminho[-1].lower()
-        proximas = dep.get(ultima)
+        proximas = sugeridas(dep, ultima)
+        ultima = re.sub("^não ", "", ultima)
         for p, f in proximas or []:
             segue(caminho + [f if fem and f else p], fem)
         if proximas and ultima != "comer" and not ultima.startswith("com dor"):
@@ -156,6 +178,8 @@ def frases_provaveis(dep, extras):
 
     for fem in (False, True):
         for p, f in dep["inicio"]:
+            if chave(p) in na_hora:  # "Sim" é falado na hora: nada vem depois
+                continue
             segue([f if fem and f else p], fem)
     return achadas
 
@@ -204,6 +228,27 @@ def de_crianca(som):
     return (np.clip(y, -1, 1) * 32767).astype(np.int32)
 
 
+ALVO, TETO = 10 ** (-14 / 20), 28000 / 32768  # volume médio que toda fala deve ter e o pico máximo
+
+
+def nivela(som):
+    """Deixa todas as falas com o mesmo volume. Só igualar o pico não basta: o ouvido percebe a média, e uma
+    palavra com um estalo forte ficava até 7 dB mais baixa que as outras. O que passaria do teto é abaixado
+    aos poucos, 5 ms antes e depois, sem distorcer."""
+    import numpy as np
+    x = som.astype(np.float64) / 32768
+    n = len(x) // 441
+    if not n:
+        return som
+    e = (x[:n * 441].reshape(n, 441) ** 2).mean(1)  # energia a cada 20 ms; as pausas não contam
+    x *= min(ALVO / np.sqrt(e[e > e.max() / 100].mean() + 1e-12), 4)
+    preciso = np.minimum(1, TETO / np.maximum(np.abs(x), 1e-9))
+    j = np.lib.stride_tricks.sliding_window_view(np.pad(preciso, 110, constant_values=1), 221).min(1)
+    peso = np.hanning(113)[1:-1]
+    g = np.convolve(np.pad(j, 55, mode="edge"), peso / peso.sum(), "valid")
+    return (x * np.minimum(g, preciso) * 32767).astype(np.int32)
+
+
 _voz = _lib = None
 
 
@@ -239,8 +284,7 @@ def _grava(tarefa):
     forte = np.flatnonzero(np.abs(som) > 260)
     if len(forte):  # tira o silêncio das pontas
         som = som[max(0, forte[0] - 330): forte[-1] + 1100]
-    pico = int(np.abs(som).max()) or 1
-    som = som * 28000 // pico
+    som = nivela(som)
     n = min(200, len(som) // 4)
     som[:n] = som[:n] * np.arange(n) // n
     som[-n:] = som[-n:] * np.arange(n, 0, -1) // n
@@ -316,13 +360,18 @@ def junta_falas(vocabularios, minhas, palavras):
     def poe(k, texto, escrito=""):
         falas.setdefault(chave(k), (texto, escrito))
 
-    for (_, dep, _, _), extras in vocabularios:
-        for k, t in frases_provaveis(dep, extras).items():
+    for (_, dep, _, _, soltas), extras in vocabularios:
+        for k, t in frases_provaveis(dep, extras, {chave(p) for p, _ in soltas.get("respostas", [])}).items():
             poe(k, t, t)
-    for (cat, dep, frases, desafios), _ in vocabularios:
+    for (cat, dep, frases, desafios, soltas), _ in vocabularios:
+        for lista in soltas.values():
+            for p, f in lista:
+                for x in (p, f):
+                    if x:
+                        poe(x, x if x[-1] in "?!" else x + ".")
         for lista in [*cat.values(), *dep.values()]:
             for p, f in lista:
-                poe(p, p if p.endswith("?") else p + ".")
+                poe(p, p if p[-1] in "?!" else p + ".")
                 if f:
                     poe(f, f + ".")
         for nome, m, f in frases:
@@ -351,6 +400,7 @@ def lugar_no_cache(pasta, texto, crianca):
     if texto.endswith(".mp3"):
         return str(pasta / hashlib.sha256(pathlib.Path(texto).read_bytes()).hexdigest()[:24])
     r = ritmo(texto, crianca)
+    texto = "nivelado " + texto
     marca = f"crianca {TOM} {GARGANTA} {r} {texto}" if crianca else texto if r == 1 else f"{r} {texto}"
     return str(pasta / hashlib.sha256(marca.encode()).hexdigest()[:24])
 
