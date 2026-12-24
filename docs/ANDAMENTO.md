@@ -12,13 +12,30 @@ O que já foi feito, por quê, e o que ainda falta. Cada etapa tem um resumo em 
 
 ## Onde o projeto está
 
-| Parte | Hoje | O que falta |
-|---|---|---|
-| [Comunica light](../app-light/) | Funcionando no console SF3000. O visual da versão 0.3.0 foi aprovado e não muda por enquanto | Medir a velocidade da 0.3.0 no aparelho, como foi feito com a 0.2.0 |
-| [Controle de joystick](../controle/) | Funcionando pelo cabo USB | Bluetooth, para usar sem fio |
-| [App com controle](../app-com-controle/) | Funcionando no computador | Aperfeiçoar a navegação só com o joystick e um botão |
-| [Protótipo da interface](../interface/) | Versão 0.13.0 | Decidir os pontos em aberto |
-| [Light do Raspberry Pi](../historico/light-raspberry/) | Guardado. Só foi testado em computador | Nada por enquanto. Pode ser retomado |
+**[Comunica light](../app-light/)**
+
+- Hoje: funcionando no console SF3000. O visual da versão 0.3.0 foi aprovado e não muda por enquanto.
+- Falta: medir a velocidade da 0.3.0 no aparelho, como foi feito com a 0.2.0.
+
+**[Controle de joystick](../controle/)**
+
+- Hoje: funcionando pelo cabo USB.
+- Falta: Bluetooth, para usar sem fio.
+
+**[App com controle](../app-com-controle/)**
+
+- Hoje: funcionando no computador.
+- Falta: aperfeiçoar a navegação só com o joystick e um botão.
+
+**[Protótipo da interface](../interface/)**
+
+- Hoje: versão 0.13.0.
+- Falta: decidir os [pontos em aberto](#decisões-em-aberto).
+
+**[Light do Raspberry Pi](../historico/light-raspberry/)**
+
+- Hoje: guardado. Só foi testado em computador, nunca na placa.
+- Falta: nada por enquanto. Pode ser retomado.
 
 **Testes com usuários:** aguardam a aprovação do comitê de ética.
 
@@ -125,15 +142,27 @@ Da etapa mais recente para a mais antiga.
 
 ## Números medidos
 
-| O que | Resultado | Onde foi medido |
-|---|---|---|
-| Do ligar até o Comunica light abrir | 5,4 s | no console, versão 0.2.0 |
-| 300 quadros (o ideal é 5 s) | 5,03 s | no console, versão 0.2.0 |
-| Memória livre no console | 162 MB de 173 MB | no console, versão 0.2.0 |
-| Falas gravadas | 16.619 | versão 0.3.0 |
-| Palavras que um reconhecedor de fala entendeu | 94% na voz adulta, 92% na infantil | no computador, 160 frases por voz |
-| Testes automáticos do Comunica light | 85 de 85 | no computador, 3 deles em um emulador do processador do console |
-| Leituras do joystick | 50 por segundo | firmware do ESP32-C3 |
+**No console, com a versão 0.2.0**
+
+| O que | Resultado |
+|---|---|
+| Do ligar até o Comunica light abrir | 5,4 s |
+| 300 quadros (o ideal é 5 s) | 5,03 s |
+| Memória livre | 162 MB de 173 MB |
+
+**No computador, com a versão 0.3.0**
+
+| O que | Resultado |
+|---|---|
+| Falas gravadas | 16.619 |
+| Palavras que um reconhecedor de fala entendeu, em 160 frases por voz | 94% na voz adulta e 92% na infantil |
+| Testes automáticos | 85 de 85, sendo 3 em um emulador do processador do console |
+
+**No controle de joystick**
+
+| O que | Resultado |
+|---|---|
+| Leituras do joystick | 50 por segundo |
 
 ## Decisões em aberto
 

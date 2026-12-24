@@ -20,14 +20,21 @@ Este repositório reúne os **aparelhos** do projeto e os **programas** que roda
 
 O projeto tem dois aparelhos, e um não depende do outro.
 
-| | Comunica light (o principal) | Controle de joystick |
-|---|---|---|
-| **O que é** | Um console portátil SF3000 que liga direto no Comunica | Um joystick montado para o projeto, ligado a um computador |
-| **Precisa de computador?** | Não | Sim |
-| **Precisa de internet?** | Não | Só para as sugestões do Gemini e o rastreamento ocular |
-| **Feito com** | Programa em C, no padrão libretro | Placa ESP32-C3 com firmware em C++, servidor em Python e site em JavaScript |
-| **Situação** | Funcionando no console, com o visual aprovado | Funcionando pelo cabo USB |
-| **Pastas** | [`app-light/`](app-light/) | [`controle/`](controle/), [`controle-3d/`](controle-3d/) e [`app-com-controle/`](app-com-controle/) |
+### 1. Comunica light, o principal
+
+Um console portátil SF3000 que liga direto no Comunica. Não precisa de computador nem de internet para usar.
+
+- **Situação:** funcionando no console, com o visual aprovado.
+- **Feito com:** um programa em C, no padrão libretro, e vozes gravadas antes.
+- **Pasta:** [`app-light/`](app-light/)
+
+### 2. Controle de joystick
+
+Um joystick montado para o projeto, que controla o app Comunica em um computador. Só precisa de internet para as sugestões do Gemini e o rastreamento ocular.
+
+- **Situação:** funcionando pelo cabo USB. O Bluetooth está em desenvolvimento.
+- **Feito com:** placa ESP32-C3 com firmware em C++, servidor em Python e site em JavaScript.
+- **Pastas:** [`controle/`](controle/), [`controle-3d/`](controle-3d/) e [`app-com-controle/`](app-com-controle/)
 
 [![Controle em vista explodida: carcaça, bateria, placa de expansão, ESP32-C3 e as peças do joystick](docs/controle-aberto.png)](https://maykilovyz.github.io/comunica-hardware/controle-3d/)
 
@@ -35,35 +42,34 @@ O projeto tem dois aparelhos, e um não depende do outro.
 
 ```mermaid
 flowchart TB
-  subgraph light["Comunica light: tudo dentro do console SF3000"]
-    direction LR
-    A1["Joystick do console"] --> A2["Programa em C<br/>app-light"] --> A3["Tela e voz gravada"]
+  subgraph light["Comunica light"]
+    direction TB
+    A1["Joystick do console"] --> A2["Programa em C"] --> A3["Tela e voz gravada"]
   end
-  subgraph pc["Controle de joystick: ligado ao computador"]
-    direction LR
-    B1["Joystick"] --> B2["Placa ESP32-C3<br/>controle"] -->|cabo USB| B3["Servidor em Python<br/>app-com-controle"] --> B4["Site no navegador<br/>app-com-controle"]
+  subgraph pc["Controle de joystick"]
+    direction TB
+    B1["Joystick"] --> B2["Placa ESP32-C3"] -->|cabo USB| B3["Servidor em Python"] --> B4["Site no navegador"]
   end
-  light ~~~ pc
 ```
 
-- **No Comunica light**, o programa lê o joystick do próprio console, desenha a tela e toca as falas gravadas.
-- **No controle de joystick**, a placa lê o movimento e manda pelo cabo. O servidor repassa para o site, que mostra as palavras e fala a frase.
+- **No Comunica light**, tudo acontece dentro do console: o programa lê o joystick, desenha a tela e toca as falas gravadas.
+- **No controle de joystick**, a placa lê o movimento e manda pelo cabo USB. No computador, o servidor repassa para o site, que mostra as palavras e fala a frase.
 
 ## Pastas
 
-| Pasta | O que tem | Situação |
-|---|---|---|
-| [`app-light/`](app-light/) | Comunica light, o programa do console SF3000, com versão adulta e infantil | funcionando no console |
-| [`controle/`](controle/) | Joystick USB com ESP32-C3: firmware, ligações, calibração e testes | funcionando pelo cabo |
-| [`controle-3d/`](controle-3d/) | Modelo 3D do controle, com vista explodida e ficha das peças | pronto |
-| [`app-com-controle/`](app-com-controle/) | App completo no computador, com o joystick integrado | funcionando |
-| [`interface/`](interface/) | Protótipo de uma nova interface para o app, com perfis Sênior e Júnior | em desenvolvimento |
-| [`historico/`](historico/) | Versões guardadas: o light do Raspberry Pi e a primeira roda de palavras | guardado |
-| [`docs/`](docs/) | Andamento do projeto e glossário | atualizado a cada entrega |
+| Pasta | O que tem |
+|---|---|
+| [`app-light/`](app-light/) | O Comunica light, com versão adulta e infantil. **Funcionando no console** |
+| [`controle/`](controle/) | O joystick com ESP32-C3: firmware, ligações, calibração e testes. **Funcionando pelo cabo** |
+| [`controle-3d/`](controle-3d/) | Modelo 3D do controle, com vista explodida e ficha das peças. **Pronto** |
+| [`app-com-controle/`](app-com-controle/) | App completo no computador, com o joystick integrado. **Funcionando** |
+| [`interface/`](interface/) | Protótipo de uma nova interface para o app, com perfis Sênior e Júnior. **Em desenvolvimento** |
+| [`historico/`](historico/) | O light do Raspberry Pi e a primeira roda de palavras. **Guardado** |
+| [`docs/`](docs/) | Andamento do projeto e glossário |
 
 ## Como acompanhar o desenvolvimento
 
-- **O resumo de cada etapa** está no [Andamento](docs/ANDAMENTO.md), em linguagem simples e com o detalhe técnico ao lado.
+- **O resumo de cada etapa** está no [Andamento](docs/ANDAMENTO.md), em linguagem simples e com o detalhe técnico logo abaixo.
 - **O que mudou em cada versão** está nos CHANGELOGs do [Comunica light](app-light/CHANGELOG.md) e da [interface](interface/CHANGELOG.md).
 - **Cada alteração, uma por uma,** está na [lista de commits](https://github.com/Maykilovyz/comunica-hardware/commits/main). A primeira palavra diz o tipo:
 
