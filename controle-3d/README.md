@@ -1,8 +1,16 @@
-# Controle ESP32-C3 em 3D
+# Controle em 3D
+
+Uma página para ver o controle de joystick por dentro: dá para girar, separar as peças e ler a ficha técnica de cada uma.
 
 **[Abrir o visualizador](https://maykilovyz.github.io/comunica-hardware/controle-3d/)**
 
-Visualizador 3D interativo de um controle sem fio com ESP32-C3 SuperMini: câmera livre, vista explodida e ficha técnica de cada componente. O firmware e as ligações estão em [`../controle/`](../controle/).
+[![Controle com as peças separadas: carcaça, bateria, placa de expansão, ESP32-C3 e joystick](../docs/controle-aberto.png)](https://maykilovyz.github.io/comunica-hardware/controle-3d/)
+
+- **Situação:** pronto.
+- **Feito com:** three.js e um modelo feito no Blender.
+- **Liga com:** [`controle/`](../controle/), onde estão o firmware e as ligações.
+
+> O modelo mostra a bateria, prevista para o uso sem fio. Hoje o controle funciona **pelo cabo USB**, e o Bluetooth está em desenvolvimento.
 
 ## Componentes
 

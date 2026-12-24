@@ -4,7 +4,10 @@ A versão leve e principal do Comunica: um programa reescrito em C para o consol
 
 ![Versão adulta, com fundo escuro e letra grande, ao lado da versão infantil, com figuras 3D e o mascote Guri](docs/imagens/capa.png)
 
-> **Situação em 24/12/2026.** A versão 0.2.0 foi testada no console de verdade: abriu sozinha 5 segundos depois de ligar, na velocidade certa (300 quadros em 5,03 s) e com todos os botões respondendo. A 0.3.0, com o visual novo, já está no cartão e espera o teste no aparelho.
+- **Situação:** versão 0.3.0 no console, com o visual aprovado em 24/12/2026.
+- **Medido no aparelho (versão 0.2.0):** abre sozinho 5 segundos depois de ligar e roda na velocidade certa (300 quadros em 5,03 s), com todos os botões respondendo.
+- **Feito com:** C, no padrão [libretro](../docs/GLOSSARIO.md#o-console-e-o-comunica-light), para processador MIPS. Vozes geradas com o Piper.
+- **Precisa de:** um console SF3000 e um cartão de memória. O computador só é usado para instalar, e o [controle de joystick](../controle/) não faz parte deste aparelho.
 
 | Quero… | Leia |
 |---|---|
@@ -13,6 +16,7 @@ A versão leve e principal do Comunica: um programa reescrito em C para o consol
 | saber como o programa funciona por dentro | [Como funciona](docs/COMO-FUNCIONA.md) |
 | compilar, testar ou trocar palavras em outro computador | [Preparar o computador](docs/PREPARAR-O-COMPUTADOR.md) |
 | ver o que mudou em cada versão | [CHANGELOG](CHANGELOG.md) |
+| entender uma palavra técnica | [Glossário](../docs/GLOSSARIO.md) |
 
 ## O que tem
 
