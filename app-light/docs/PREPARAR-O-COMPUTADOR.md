@@ -61,6 +61,14 @@ Com `--fotos PASTA`, ele salva as telas. Com `--so "varredura"`, roda só os tes
 
 **No processador do console.** Os testes marcados com "–" precisam das bibliotecas do console: copie a pasta `lib` do sistema dele para `$S/raiz-qemu/lib` e acrescente `--qemu $S/ferramentas/qemu-mipsel-static --raiz $S/raiz-qemu`. Essas bibliotecas são do fabricante e não estão neste repositório.
 
+**Comparar antes de decidir.** Três medidores ajudam a saber se uma mudança melhorou o programa:
+
+| Ferramenta | O que responde |
+|---|---|
+| `testes/esforco.py` | Quantos gestos custa cada fala de um dia comum. Use depois de mudar as palavras |
+| `testes/velocidade.py` | Quanto tempo leva para refazer a imagem, em duas ou mais compilações |
+| `testes/iguais.py` | Se duas compilações mostram a mesma imagem, toque a toque. Use ao arrumar o código por dentro |
+
 **O instalador.** `testes/testar_instalador.sh` imita um cartão e também precisa da cópia do sistema do console, em `$S/sistema-sf3000`, e do `sf3000.py` que confere os arquivos dela. Nenhum dos dois está aqui.
 
 ## Mudar as palavras

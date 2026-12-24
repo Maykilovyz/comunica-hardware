@@ -12,6 +12,21 @@ static const uint8_t *corpo;
 static Fonte todas[2 * N_FONTES], *fontes = todas; /* as do adulto e, depois, as do infantil */
 static const Figura *figuras;
 static int nfiguras;
+/* Atalhos montados na abertura, para não procurar letra e figura a cada desenho. */
+#define LETRA_MAX 0x180
+static uint8_t onde_letra[2 * N_FONTES][LETRA_MAX];     /* 0: não tem; senão, posição + 1 */
+static int16_t mapa_fig[512];                           /* tabela de espalhamento: figura + 1 */
+/* Só se desenha dentro do recorte: quando muda só a escolha, o recorte é o cartão que mudou. */
+static int rx0, ry0, rx1 = LARG, ry1 = ALT;
+
+static unsigned espalha(const char *s) { unsigned h = 5381; for (int i = 0; i < 16 && s[i]; i++) h = h * 33 ^ (uint8_t)s[i]; return h ^ h >> 9; }
+static const Figura *acha_figura(const char *nome, int mascara) { /* cada nome pode ter duas: o símbolo (jeito 1) e a colorida (0) */
+  for (unsigned h = espalha(nome); mapa_fig[h & 511]; h++) {
+    const Figura *f = figuras + mapa_fig[h & 511] - 1;
+    if (f->jeito == mascara && !strncmp(f->nome, nome, 16)) return f;
+  }
+  return NULL;
+}
 
 int d_inicia(const uint8_t *r, size_t tam) {
   uint32_t cab[4];
@@ -22,8 +37,22 @@ int d_inicia(const uint8_t *r, size_t tam) {
   figuras = (const Figura *)(const void *)(r + 16 + sizeof todas);
   nfiguras = cab[2];
   corpo = r + cab[3];
+  for (int f = 0; f < 2 * N_FONTES; f++) {
+    const Letra *l = (const Letra *)(const void *)(corpo + todas[f].pos);
+    for (uint32_t i = 0; i < todas[f].n && i < 255; i++) if (l[i].c < LETRA_MAX) onde_letra[f][l[i].c] = i + 1;
+  }
+  for (int i = 0; i < nfiguras && i < 400; i++) {
+    unsigned h = espalha(figuras[i].nome);
+    while (mapa_fig[h & 511]) h++;
+    mapa_fig[h & 511] = i + 1;
+  }
   return 1;
 }
+void d_recorte(int x, int y, int w, int h) {
+  rx0 = x < 0 ? 0 : x; ry0 = y < 0 ? 0 : y;
+  rx1 = x + w > LARG ? LARG : x + w; ry1 = y + h > ALT ? ALT : y + h;
+}
+int d_visivel(int x, int y, int w, int h) { return x < rx1 && y < ry1 && x + w > rx0 && y + h > ry0; }
 
 void d_letra(int infantil) { fontes = todas + (infantil ? N_FONTES : 0); }
 
@@ -37,16 +66,23 @@ static inline void mistura(uint16_t *p, uint32_t novo, int a) { /* a: 0 a 32 */
 }
 static inline uint32_t abre(uint16_t c) { return (c | (uint32_t)c << 16) & 0x07E0F81F; }
 
+static inline void enche(uint16_t *p, int n, uint16_t c) { /* de dois em dois pontos, oito por volta */
+  if (n > 0 && ((uintptr_t)p & 2)) { *p++ = c; n--; }
+  uint32_t *q = (uint32_t *)(void *)p, cc = c | (uint32_t)c << 16;
+  for (; n >= 8; n -= 8, q += 4) { q[0] = cc; q[1] = cc; q[2] = cc; q[3] = cc; }
+  for (; n >= 2; n -= 2) *q++ = cc;
+  if (n > 0) *(uint16_t *)(void *)q = c;
+}
+
 void d_ret(int x, int y, int w, int h, uint32_t cor) {
-  if (x < 0) { w += x; x = 0; }
-  if (y < 0) { h += y; y = 0; }
-  if (x + w > LARG) w = LARG - x;
-  if (y + h > ALT) h = ALT - y;
-  uint16_t c = c565(cor);
-  for (int j = 0; j < h; j++) {
-    uint16_t *p = tela + (y + j) * LARG + x;
-    for (int i = 0; i < w; i++) p[i] = c;
-  }
+  if (x < rx0) { w += x - rx0; x = rx0; }
+  if (y < ry0) { h += y - ry0; y = ry0; }
+  if (x + w > rx1) w = rx1 - x;
+  if (y + h > ry1) h = ry1 - y;
+  if (w <= 0 || h <= 0) return;
+  uint16_t c = c565(cor), *p = tela + y * LARG + x;
+  enche(p, w, c);
+  for (int j = 1; j < h; j++) memcpy(p + j * LARG, p, w * 2); /* a primeira linha serve de molde */
 }
 
 /* Cobertura (0 a 32) dos pontos de um canto arredondado, guardada por raio. */
@@ -69,29 +105,37 @@ static const uint8_t *canto(int r) {
 }
 
 static inline void ponto(int x, int y, uint32_t novo, int a) {
-  if (a && (unsigned)x < LARG && (unsigned)y < ALT) mistura(tela + y * LARG + x, novo, a);
+  if (a && x >= rx0 && x < rx1 && y >= ry0 && y < ry1) mistura(tela + y * LARG + x, novo, a);
 }
 
-void d_rret(int x, int y, int w, int h, int r, uint32_t cor, int alfa) {
-  if (w <= 0 || h <= 0) return;
+/* oco > 0: o miolo vai ser coberto por outro cartão; pinta só essa largura de cada lado. */
+void d_rret_oco(int x, int y, int w, int h, int r, uint32_t cor, int alfa, int oco) {
+  if (w <= 0 || h <= 0 || !d_visivel(x, y, w, h)) return;
   if (r > w / 2) r = w / 2;
   if (r > h / 2) r = h / 2;
   if (r > RMAX) r = RMAX;
   const uint8_t *t = r > 0 ? canto(r) : NULL;
   if (!t) r = 0;
   uint32_t novo = abre(c565(cor));
-  for (int j = 0; j < h; j++) {
-    int lj = j < r ? j : j >= h - r ? h - 1 - j : -1, borda = lj >= 0 ? r : 0;
-    if (borda)
-      for (int i = 0; i < r; i++) {
-        int a = t[lj * r + i] * alfa >> 5;
-        ponto(x + i, y + j, novo, a);
-        ponto(x + w - 1 - i, y + j, novo, a);
-      }
+  for (int j = y < ry0 ? ry0 - y : 0; j < h && y + j < ry1; j++) {
+    int lj = j < r ? j : j >= h - r ? h - 1 - j : -1;
+    if (lj < 0 && alfa >= 32) { /* linhas do meio: um retângulo só */
+      int n = h - r - j;
+      if (oco) { d_ret(x, y + j, oco, n, cor); d_ret(x + w - oco, y + j, oco, n, cor); } else d_ret(x, y + j, w, n, cor);
+      j += n - 1;
+      continue;
+    }
+    int borda = lj >= 0 ? r : 0;
+    for (int i = 0; i < borda; i++) {
+      int a = t[lj * r + i] * alfa >> 5;
+      ponto(x + i, y + j, novo, a);
+      ponto(x + w - 1 - i, y + j, novo, a);
+    }
     if (alfa >= 32) { d_ret(x + borda, y + j, w - 2 * borda, 1, cor); continue; }
     for (int i = borda; i < w - borda; i++) ponto(x + i, y + j, novo, alfa);
   }
 }
+void d_rret(int x, int y, int w, int h, int r, uint32_t cor, int alfa) { d_rret_oco(x, y, w, h, r, cor, alfa, 0); }
 
 void d_fundo(uint32_t cor) { d_ret(0, 0, LARG, ALT, cor); }
 
@@ -99,13 +143,14 @@ void d_cena(int x, int y, int w, int h, int r, uint32_t cor, int veu) {
   const uint16_t *c = NULL;
   for (int i = 0; i < nfiguras; i++) if (figuras[i].jeito == 2) c = (const uint16_t *)(const void *)(corpo + figuras[i].pos);
   if (!c) { d_rret(x, y, w, h, r, cor, 32); return; }
+  if (!d_visivel(x, y, w, h)) return;
   const uint8_t *t = r > 0 ? canto(r) : NULL;
   uint32_t novo = abre(c565(cor));
   for (int j = 0; j < h; j++)
     for (int i = 0; i < w; i++) {
       int li = i < r ? i : i >= w - r ? w - 1 - i : r, lj = j < r ? j : j >= h - r ? h - 1 - j : r;
       int a = t && li < r && lj < r ? t[lj * r + li] : 32;
-      if (!a || (unsigned)(x + i) >= LARG || (unsigned)(y + j) >= ALT) continue;
+      if (!a || x + i < rx0 || x + i >= rx1 || y + j < ry0 || y + j >= ry1) continue;
       uint16_t p = c[(y + j) * LARG + x + i];
       mistura(&p, novo, veu);
       ponto(x + i, y + j, abre(p), a);
@@ -113,14 +158,14 @@ void d_cena(int x, int y, int w, int h, int r, uint32_t cor, int veu) {
 }
 
 static const Letra *acha(int f, int c) {
-  const Letra *l = (const Letra *)(const void *)(corpo + fontes[f].pos);
-  int a = 0, b = fontes[f].n - 1;
-  while (a <= b) {
-    int m = (a + b) / 2;
-    if (l[m].c == c) return l + m;
-    if (l[m].c < c) a = m + 1; else b = m - 1;
+  const uint8_t *onde = onde_letra[fontes - todas + f];
+  int i = c < LETRA_MAX ? onde[c] : 0;
+  if (!i && c >= LETRA_MAX) { /* reticências e aspas curvas: poucas, no fim da lista */
+    const Letra *l = (const Letra *)(const void *)(corpo + fontes[f].pos);
+    for (int k = fontes[f].n - 1; k >= 0 && l[k].c >= LETRA_MAX; k--) if (l[k].c == c) return l + k;
   }
-  return c == '?' ? NULL : acha(f, '?');
+  if (!i) i = onde['?'];
+  return i ? (const Letra *)(const void *)(corpo + fontes[f].pos) + i - 1 : NULL;
 }
 
 int d_altura(int f) { return fontes[f].alt; }
@@ -132,17 +177,26 @@ int d_largura(int f, const char *s, int n) {
   return (w + 63) >> 6;
 }
 
+/* Pinta uma máscara (0 a 255) numa cor só, já recortada. */
+static void mascara(const uint8_t *m, int w, int h, int x, int y, uint32_t cor) {
+  int i0 = x < rx0 ? rx0 - x : 0, i1 = x + w > rx1 ? rx1 - x : w, j0 = y < ry0 ? ry0 - y : 0, j1 = y + h > ry1 ? ry1 - y : h;
+  uint16_t c = c565(cor);
+  uint32_t novo = abre(c);
+  for (int j = j0; j < j1; j++) {
+    const uint8_t *o = m + j * w;
+    uint16_t *p = tela + (y + j) * LARG + x;
+    for (int i = i0; i < i1; i++) { int a = (o[i] + 4) >> 3; if (a >= 32) p[i] = c; else if (a) mistura(p + i, novo, a); }
+  }
+}
+
 void d_texto(int f, int x, int y, const char *s, int n, uint32_t cor) {
+  if (y >= ry1 || y + 2 * d_altura(f) <= ry0) return;
   const char *fim = n < 0 ? NULL : s + n;
-  uint32_t novo = abre(c565(cor));
   int cx = x * 64 + 32, c;
   while ((!fim || s < fim) && (c = t_ler(&s))) {
     const Letra *l = acha(f, c);
     if (!l) continue;
-    const uint8_t *m = corpo + l->pos;
-    int px = (cx >> 6) + l->x, py = y + l->y;
-    for (int j = 0; j < l->h; j++)
-      for (int i = 0; i < l->w; i++) { int a = *m++; if (a) ponto(px + i, py + j, novo, (a + 4) >> 3); }
+    mascara(corpo + l->pos, l->w, l->h, (cx >> 6) + l->x, y + l->y, cor);
     cx += l->avanco;
   }
 }
@@ -171,20 +225,31 @@ static int quebra(int f, const char *s, int w, int max, const char **ini, int *t
   return n;
 }
 
-int d_cabe(int w, int h, const char *s, int fmax, int linhas) {
+static int procura_tamanho(int w, int h, const char *s, int fmax, int linhas) {
   const char *ini[8];
   int tam[8], f = fmax;
-  if (linhas > 8) linhas = 8;
   for (; f >= 0; f--) {
     int n = quebra(f, s, w, linhas, ini, tam);
     if (n >= 1 && n <= linhas && n * d_altura(f) <= h + d_altura(f) / 4) break;
   }
   return f;
 }
+/* Medir texto é a conta mais repetida do desenho; as últimas 512 respostas ficam guardadas. */
+int d_cabe(int w, int h, const char *s, int fmax, int linhas) {
+  static struct { uint32_t a, b; int8_t f; } g[512];
+  if (linhas > 8) linhas = 8;
+  uint32_t a = 2166136261u, b = (uint32_t)w << 16 ^ (uint32_t)h << 4 ^ (uint32_t)fmax << 28 ^ linhas ^ (fontes != todas) << 15;
+  for (const char *p = s; *p; p++) { a = (a ^ (uint8_t)*p) * 16777619u; b = b * 31 + (uint8_t)*p; }
+  b |= 1; /* zero: vazio */
+  unsigned k = (a ^ b ^ b >> 16) & 511;
+  if (g[k].b != b || g[k].a != a) { g[k].f = procura_tamanho(w, h, s, fmax, linhas); g[k].a = a; g[k].b = b; }
+  return g[k].f;
+}
 
 int d_caixa(int x, int y, int w, int h, const char *s, uint32_t cor, int fmax, int linhas, int esq) {
   const char *ini[8];
   int tam[8], n = 0, f = d_cabe(w, h, s, fmax, linhas);
+  if (f >= 0 && !d_visivel(x, y - 8, w, h + 16)) return f;
   char curto[160];
   if (linhas > 8) linhas = 8;
   if (f >= 0) n = quebra(f, s, w, linhas, ini, tam);
@@ -208,10 +273,7 @@ int d_caixa(int x, int y, int w, int h, const char *s, uint32_t cor, int fmax, i
   return f;
 }
 
-int d_tipo(const char *nome) {
-  for (int i = 0; i < nfiguras; i++) if (figuras[i].jeito == 1 && !strncmp(figuras[i].nome, nome, 16)) return figuras[i].tipo;
-  return -1;
-}
+int d_tipo(const char *nome) { const Figura *f = acha_figura(nome, 1); return f ? f->tipo : -1; }
 
 /* Diminui uma figura pela média dos pontos (c = 1 máscara, 4 colorida com transparência). */
 static void diminui(const uint8_t *o, int ow, int oh, int c, uint8_t *d, int w, int h) {
@@ -250,18 +312,24 @@ static const uint8_t *no_tamanho(const Figura *f, int w, int h) {
 }
 
 void d_icone(const char *nome, int jeito, int cx, int cy, int tam, uint32_t cor) { /* tam: a largura */
-  const Figura *m = NULL;
-  for (int i = 0; i < nfiguras && !m; i++) if (figuras[i].jeito == (jeito == MASCARA) && !strncmp(figuras[i].nome, nome, 16)) m = figuras + i;
+  const Figura *m = acha_figura(nome, jeito == MASCARA);
   if (!m) return;
-  int w = tam < m->w ? tam : m->w, h = m->h * w / m->w;
+  int w = tam < m->w ? tam : m->w, h = m->h * w / m->w, x = cx - w / 2, y = cy - h / 2;
+  if (!d_visivel(x, y, w, h)) return;
   const uint8_t *p = no_tamanho(m, w, h);
   if (!p) return;
-  int x0 = cx - w / 2, y0 = cy - h / 2;
+  if (jeito == MASCARA) { mascara(p, w, h, x, y, cor); return; }
+  int i0 = x < rx0 ? rx0 - x : 0, i1 = x + w > rx1 ? rx1 - x : w, j0 = y < ry0 ? ry0 - y : 0, j1 = y + h > ry1 ? ry1 - y : h;
   uint32_t novo = abre(c565(cor));
-  for (int j = 0; j < h; j++)
-    for (int i = 0; i < w; i++) {
-      if (jeito == MASCARA) { ponto(x0 + i, y0 + j, novo, (*p++ + 4) >> 3); continue; }
-      if (p[3]) ponto(x0 + i, y0 + j, jeito == SILHUETA ? novo : abre(c565(p[0] << 16 | p[1] << 8 | p[2])), (p[3] + 4) >> 3);
-      p += 4;
+  for (int j = j0; j < j1; j++) {
+    const uint8_t *o = p + (j * w + i0) * 4;
+    uint16_t *d = tela + (y + j) * LARG + x + i0;
+    for (int i = i0; i < i1; i++, o += 4, d++) {
+      int a = (o[3] + 4) >> 3;
+      if (!a) continue;
+      if (jeito == SILHUETA) { mistura(d, novo, a); continue; }
+      uint16_t c = c565(o[0] << 16 | o[1] << 8 | o[2]);
+      if (a >= 32) *d = c; else mistura(d, abre(c), a);
     }
+  }
 }

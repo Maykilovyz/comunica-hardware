@@ -4,7 +4,7 @@ A versão leve e principal do Comunica: um programa reescrito em C para o consol
 
 ![Versão adulta, com fundo escuro e letra grande, ao lado da versão infantil, com figuras 3D e o mascote Guri](docs/imagens/capa.png)
 
-- **Situação:** versão 0.3.0 no console, com o visual aprovado em 24/12/2026.
+- **Situação:** versão 0.4.0 funcionando no console, aprovada em 24/12/2026.
 - **Medido no aparelho (versão 0.2.0):** abre sozinho 5 segundos depois de ligar e roda na velocidade certa (300 quadros em 5,03 s), com todos os botões respondendo.
 - **Feito com:** C, no padrão [libretro](../docs/GLOSSARIO.md#o-console-e-o-comunica-light), para processador MIPS. Vozes geradas com o Piper.
 - **Precisa de:** um console SF3000 e um cartão de memória. O computador só é usado para instalar, e o [controle de joystick](../controle/) não faz parte deste aparelho.
@@ -15,6 +15,7 @@ A versão leve e principal do Comunica: um programa reescrito em C para o consol
 | entender as cores, os símbolos e a acessibilidade | [Guia de design](docs/DESIGN.md) |
 | saber como o programa funciona por dentro | [Como funciona](docs/COMO-FUNCIONA.md) |
 | compilar, testar ou trocar palavras em outro computador | [Preparar o computador](docs/PREPARAR-O-COMPUTADOR.md) |
+| ver por que ele é assim, com os números comparados | [Estudo de esforço](docs/ESTUDO-ESFORCO.md) |
 | ver o que mudou em cada versão | [CHANGELOG](CHANGELOG.md) |
 | entender uma palavra técnica | [Glossário](../docs/GLOSSARIO.md) |
 
@@ -22,8 +23,10 @@ A versão leve e principal do Comunica: um programa reescrito em C para o consol
 
 - **Duas versões, adulta e infantil**, com palavras, voz, visual e ajustes próprios. A troca fica em **Menu → Trocar versão**, e nada de uma aparece na outra.
 - **Quatro jeitos de escolher palavras:** Roda de 8, Roda de 4 (sem diagonais), Prancha e Carrossel.
-- **Voz natural, sem internet:** 16.619 falas gravadas. "Eu" + "Quero" + "Banheiro" sai como "Eu quero ir ao banheiro."
-- **Frase grande na tela** enquanto fala, para quem ouve também ler.
+- **Respostas na hora e frases rápidas:** "Sim" sai com dois gestos, e as frases que a pessoa mais usa ficam a três gestos.
+- **Chamar alguém** com uma campainha.
+- **Voz natural, sem internet:** 19.688 falas gravadas. "Eu" + "Quero" + "Banheiro" sai como "Eu quero ir ao banheiro."
+- **Frase grande na tela** enquanto fala, para quem ouve também ler. Empurrar o joystick repete.
 - **Frases** prontas e guardadas, **Escrever** letra por letra com sugestões, **Desafio** e, no infantil, o **Guri**, que cresce em 10 fases.
 - **Para dificuldade motora:**
   - segurar o joystick ou o botão não repete;
@@ -66,7 +69,7 @@ Abre uma janela com som. Setas e Enter, ou um controle USB:
 ~/Projetos/sf3000/.venv/bin/python testes/simulador.py            # --do-zero volta a perguntar quem vai usar
 ```
 
-Antes é preciso [preparar o computador](docs/PREPARAR-O-COMPUTADOR.md) e gravar as vozes, que não ficam no repositório por serem grandes (190 MB).
+Antes é preciso [preparar o computador](docs/PREPARAR-O-COMPUTADOR.md) e gravar as vozes, que não ficam no repositório por serem grandes (244 MB).
 
 ## Pastas
 
@@ -75,8 +78,8 @@ Antes é preciso [preparar o computador](docs/PREPARAR-O-COMPUTADOR.md) e gravar
 | `src/` | O programa, em C |
 | `dados/` | Palavras das duas versões, desenhos próprios e `recursos.bin` (letras e símbolos prontos) |
 | `ferramentas/` | Gera letras, símbolos, vozes e imagens, e instala no cartão |
-| `testes/` | 85 testes automáticos, teste do instalador e simulador |
-| `docs/` | Manual, design, funcionamento e preparo do computador |
+| `testes/` | 101 testes automáticos, medidores de esforço e de velocidade, teste do instalador e simulador |
+| `docs/` | Manual, design, estudo de esforço, funcionamento e preparo do computador |
 
 ## Direitos de uso
 

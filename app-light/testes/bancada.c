@@ -1,6 +1,6 @@
 /* Bancada de testes: faz o papel do menu do console, no PC ou no emulador de MIPS.
  * uso: bancada programa.so < roteiro
- *   j CIMA/BAIXO/ESQ/DIR (combinações com +)  empurra o joystick e solta
+ *   j CIMA/BAIXO/ESQ/DIR (combinações com +)  empurra o joystick e solta (com calma: 14 quadros solto)
  *   s DIR N                                    segura N quadros e solta
  *   b [A|B|X|Y|START|L|R|SELECT]               aperta e solta (A se não disser)
  *   m N        aperta por N quadros
@@ -9,7 +9,9 @@
  *   e          mostra o estado em JSON
  *   som ARQ    começa a gravar o som em PCM
  *   macaco N SEMENTE   N quadros de uso ao acaso
- *   tempo      mostra o tempo por quadro */
+ *   tempo      mostra o tempo por quadro
+ *   resumo     mostra um número que muda se qualquer ponto da imagem mudar
+ *   mede       o mesmo, só dos quadros em que a imagem mudou (o custo de desenhar) */
 #include <dlfcn.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -18,7 +20,8 @@
 #include <time.h>
 static uint16_t tela[854 * 480];
 static unsigned botoes; /* um bit por botão libretro */
-static long enviados, quadros; static unsigned long picos; static double soma, maior; static FILE *som;
+static uint16_t antes[854 * 480];
+static long enviados, quadros, mudados; static double soma_mudados, maior_mudado; static unsigned long picos; static double soma, maior; static FILE *som;
 static int env(unsigned c, void *d) { return c == 10 && *(int *)d == 2; }
 static void video(const void *p, unsigned w, unsigned h, size_t passo) {
   if (w != 854 || h != 480 || passo != 1708) { fprintf(stderr, "imagem errada %ux%u %zu\n", w, h, passo); exit(2); }
@@ -34,7 +37,14 @@ static int16_t estado(unsigned porta, unsigned disp, unsigned ind, unsigned id) 
 static void (*roda)(void);
 static const char *(*est)(void);
 static double agora(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
-static void anda(int n) { while (n-- > 0) { double a = agora(); roda(); a = agora() - a; soma += a; if (a > maior) maior = a; quadros++; } }
+static void anda(int n) {
+  while (n-- > 0) {
+    double a = agora(); roda(); a = agora() - a;
+    soma += a; if (a > maior) maior = a; quadros++;
+    if (!memcmp(antes, tela, sizeof tela)) continue;
+    memcpy(antes, tela, sizeof tela); mudados++; soma_mudados += a; if (a > maior_mudado) maior_mudado = a;
+  }
+}
 static unsigned nome(const char *s) {
   static const struct { const char *n; int b; } N[] = { { "CIMA", 4 }, { "BAIXO", 5 }, { "ESQ", 6 }, { "DIR", 7 }, { "A", 8 }, { "B", 0 }, { "X", 9 }, { "Y", 1 }, { "START", 3 }, { "SELECT", 2 }, { "L", 10 }, { "R", 11 } };
   unsigned r = 0; char c[64]; snprintf(c, sizeof c, "%s", s);
@@ -64,7 +74,7 @@ int main(int c, char **v) {
   while (fgets(l, sizeof l, stdin)) {
     l[strcspn(l, "\n")] = 0; a[0] = b[0] = 0;
     if (!*l || *l == '#') continue;
-    if (sscanf(l, "j %299s", a) == 1) { botoes = nome(a); anda(8); botoes = 0; anda(6); }
+    if (sscanf(l, "j %299s", a) == 1) { botoes = nome(a); anda(8); botoes = 0; anda(14); }
     else if (sscanf(l, "s %299s %d", a, &n) == 2) { botoes = nome(a); anda(n); botoes = 0; anda(6); }
     else if (l[0] == 'b' && (l[1] == ' ' || !l[1])) { botoes = nome(l[1] ? l + 2 : "A"); anda(6); botoes = 0; anda(24); }
     else if (sscanf(l, "macaco %d %59s", &n, b) == 2) {
@@ -83,6 +93,8 @@ int main(int c, char **v) {
     }
     else if (!strcmp(l, "e")) { puts(est()); fflush(stdout); }
     else if (!strcmp(l, "tempo")) { printf("{\"abrir_ms\":%.0f,\"media_ms\":%.2f,\"maior_ms\":%.1f,\"quadros\":%ld,\"enviados\":%ld,\"picos\":%lu}\n", abrir, soma / (quadros ? quadros : 1), maior, quadros, enviados, picos); fflush(stdout); soma = maior = 0; quadros = 0; }
+    else if (!strcmp(l, "resumo")) { uint64_t x = 14695981039346656037ull; for (int i = 0; i < 854 * 480; i++) x = (x ^ tela[i]) * 1099511628211ull; printf("%016llx\n", (unsigned long long)x); fflush(stdout); }
+    else if (!strcmp(l, "mede")) { printf("{\"desenhos\":%ld,\"media_ms\":%.3f,\"maior_ms\":%.3f}\n", mudados, soma_mudados / (mudados ? mudados : 1), maior_mudado); fflush(stdout); soma_mudados = maior_mudado = 0; mudados = 0; }
     else { fprintf(stderr, "comando desconhecido: %s\n", l); return 2; }
   }
   unload_game_();

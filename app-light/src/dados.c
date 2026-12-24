@@ -1,5 +1,6 @@
 /* Vocabulário (palavras.txt), ajustes, favoritas e palavras da pessoa.
  * A versão infantil usa os mesmos arquivos com "-infantil" no nome: nada de uma aparece na outra. */
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +18,7 @@ static const struct { const char *nome; int *v; int max; int padrao[2]; } CAMPOS
   { "figuras", &A.figuras, 1, { 0, 1 } }, { "feminino", &A.fem, 1, { 0, 0 } }, { "falar_palavra", &A.falar_palavra, 1, { 1, 1 } },
   { "ler_ao_passar", &A.ler, 1, { 0, 0 } }, { "por_extenso", &A.por_extenso, 1, { 1, 1 } }, { "varredura", &A.varredura, 4, { 0, 0 } },
   { "botao", &A.botao, 2, { 0, 0 } }, { "segurar", &A.segurar, 1, { 0, 0 } }, { "pausa", &A.pausa, 3, { 1, 1 } }, { "voz_adulta", &A.voz_adulta, 1, { 0, 0 } },
+  { "aprende", &A.aprende, 1, { 1, 1 } },
   { "estrelas", &A.estrelas, 9999, { 0, 0 } }, { "xp", &A.xp, 99999, { 0, 0 } }, { "falas", &A.falas, 999999, { 0, 0 } },
 };
 #define N_CAMPOS (int)(sizeof CAMPOS / sizeof *CAMPOS)
@@ -48,6 +50,7 @@ const Lista *dados_depois(const char *palavra) {
   char k[TXT * 2], c[TXT * 2];
   t_chave(k, sizeof k, palavra);
   const Lista *outras = NULL;
+  if (!strncmp(k, "n\xC3\xA3o ", 5)) memmove(k, k + 5, strlen(k + 5) + 1); /* "Não quero" sugere o mesmo que "quero" */
   for (int i = 0; i < D.ndep; i++) {
     if (!strcmp(D.dep[i].nome, "*")) { outras = &D.dep[i]; continue; }
     t_chave(c, sizeof c, D.dep[i].nome);
@@ -56,8 +59,19 @@ const Lista *dados_depois(const char *palavra) {
   return outras;
 }
 
+int dados_resposta(const char *palavra) {
+  char k[TXT * 2], c[TXT * 2];
+  t_chave(k, sizeof k, palavra);
+  for (int i = 0; i < 2 * D.resp.n; i++) { /* no masculino e no feminino */
+    const Palavra *p = &D.pal[D.resp.ini + i / 2];
+    t_chave(c, sizeof c, i & 1 ? p->fem : p->txt);
+    if (*c && !strcmp(c, k)) return 1;
+  }
+  return 0;
+}
+
 static void le_vocabulario(char *t) {
-  enum { NADA, PALAVRAS, FRASES, DESAFIOS } onde = NADA;
+  enum { NADA, PALAVRAS, FRASES, DESAFIOS, CHAMAR } onde = NADA;
   Lista *l = NULL;
   for (char *prox, *s = t; s && *s; s = prox) {
     char *p[4];
@@ -73,6 +87,9 @@ static void le_vocabulario(char *t) {
       onde = NADA; l = NULL;
       if (!strcmp(s + 1, "categoria") && D.ncat < MAX_LISTAS - 1) l = &D.cat[D.ncat++];
       else if (!strcmp(s + 1, "depois") && D.ndep < MAX_LISTAS) l = &D.dep[D.ndep++];
+      else if (!strcmp(s + 1, "respostas")) l = &D.resp;
+      else if (!strcmp(s + 1, "rapidas")) l = &D.rap;
+      else if (!strcmp(s + 1, "chamar")) onde = CHAMAR;
       else if (!strcmp(s + 1, "frases")) onde = FRASES;
       else if (!strcmp(s + 1, "desafios")) onde = DESAFIOS;
       if (l) {
@@ -90,7 +107,8 @@ static void le_vocabulario(char *t) {
       t_copia(w->fig, sizeof w->fig, p[1]);
       t_copia(w->fem, sizeof w->fem, p[2]);
       l->n++;
-    } else if (onde == FRASES && D.nfr < MAX_FRASES) {
+    } else if (onde == CHAMAR) t_copia(D.chamar, sizeof D.chamar, p[0]);
+    else if (onde == FRASES && D.nfr < MAX_FRASES) {
       Frase *f = &D.fr[D.nfr++];
       t_copia(f->nome, sizeof f->nome, p[0]);
       t_copia(f->fig, sizeof f->fig, p[1]);
@@ -134,16 +152,20 @@ static void grava(const char *nome, void (*escreve)(FILE *)) {
     fsync(fileno(f));
     if (fclose(f)) ok = 0;
   }
-  if (!ok || rename(novo, certo)) registra("não gravou %s", certo);
+  if (!ok || rename(novo, certo)) { registra("não gravou %s", certo); return; }
+  int d = open(pasta_dados, O_RDONLY); /* sem isto a troca fica na memória por até 30 s, e desligar o console a desfaz */
+  if (d >= 0) { fsync(d); close(d); }
 }
 
 static void e_ajustes(FILE *f) { for (int i = 0; i < N_CAMPOS; i++) fprintf(f, "%s=%d\n", CAMPOS[i].nome, *CAMPOS[i].v); }
 static void e_fav(FILE *f) { for (int i = 0; i < D.nfav; i++) fprintf(f, "%s\n", D.fav[i]); }
 static void e_minhas(FILE *f) { for (int i = 0; i < D.nminhas; i++) fprintf(f, "%s\n", D.minhas[i]); }
+static void e_uso(FILE *f) { for (int i = 0; i < D.nuso; i++) fprintf(f, "%d | %d | %s\n", D.uso[i].n, D.uso[i].lugar, D.uso[i].txt); }
 static void e_versao(FILE *f) { fputs(versao == INFANTIL ? "infantil\n" : "adulto\n", f); }
 void dados_salva_ajustes(void) { grava("ajustes", e_ajustes); }
 void dados_salva_favoritas(void) { grava("favoritas", e_fav); }
 void dados_salva_minhas(void) { grava("minhas-palavras", e_minhas); }
+void dados_salva_uso(void) { if (D.uso_mudou) grava("uso", e_uso); D.uso_mudou = 0; }
 
 static void carrega(void) { /* tudo da versão atual */
   char l[256];
@@ -183,6 +205,23 @@ static void carrega(void) { /* tudo da versão atual */
     while (D.nminhas < MAX_MINHAS && fgets(l, sizeof l, f)) if (*corta(l)) t_copia(D.minhas[D.nminhas++], TXT, corta(l));
     fclose(f);
   }
+  for (int i = 0; i < D.npal; i++) D.pal[i].na_hora = dados_resposta(D.pal[i].txt);
+  if (!D.chamar[0]) t_copia(D.chamar, sizeof D.chamar, "Venha aqui, por favor");
+  if ((f = abre("uso"))) {
+    unsigned ocupados = 0;
+    while (D.nuso < MAX_USO && fgets(l, sizeof l, f)) {
+      char *p[3];
+      if (partes(l, p, 3) < 3 || !*p[2] || strlen(p[2]) >= sizeof D.uso[0].txt) continue;
+      Uso *u = &D.uso[D.nuso++];
+      int n = atoi(p[0]), lugar = atoi(p[1]);
+      t_copia(u->txt, sizeof u->txt, p[2]);
+      figura_da_frase(u->txt, u->fig, sizeof u->fig);
+      u->n = n < 0 ? 0 : n > 40 ? 40 : n;
+      u->lugar = lugar < 0 || lugar >= rapidas() || (ocupados >> lugar & 1) ? -1 : lugar;
+      if (u->lugar >= 0) ocupados |= 1u << lugar;
+    }
+    fclose(f);
+  }
 }
 
 void dados_inicia(const char *pasta, const Padrao padrao[2]) {
@@ -202,7 +241,7 @@ void dados_inicia(const char *pasta, const Padrao padrao[2]) {
 }
 
 void dados_troca(int qual) {
-  if (versao_escolhida) dados_salva_ajustes();
+  if (versao_escolhida) { dados_salva_ajustes(); dados_salva_uso(); }
   int outra = qual != versao;
   versao = qual; versao_escolhida = 1;
   grava("versao", e_versao);

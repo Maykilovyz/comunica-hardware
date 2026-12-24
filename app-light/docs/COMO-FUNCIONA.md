@@ -37,6 +37,7 @@ Nenhum deles está entre os arquivos que o console confere ao ligar. Os originai
 | `dicionario.txt` | Sugestões de quando a pessoa escreve |
 | `versao.txt` | Última versão usada |
 | `ajustes.txt`, `favoritas.txt`, `minhas-palavras.txt` | O que a pessoa mudou ou guardou. No infantil, com `-infantil` no nome |
+| `uso.txt` | Frases já faladas e quantas vezes, para a página de frases rápidas. No infantil, com `-infantil` no nome |
 | `diagnostico.txt` | Registro da última vez que abriu |
 
 Para gravar, o programa escreve um arquivo novo e só então troca pelo antigo. Se a bateria acabar no meio, o anterior continua inteiro. Se `palavras.txt` sumir ou estragar, ele usa a lista que vem dentro do programa.
@@ -46,8 +47,13 @@ Para gravar, o programa escreve um arquivo novo e só então troca pelo antigo. 
 | Arquivo | Papel |
 |---|---|
 | `src/plataforma.c` | Conversa com o console: imagem, som, botões e registro |
-| `src/telas.c` | Telas, joystick e varredura |
-| `src/temas.h` | Cores |
+| `src/telas.c` | O estado das telas e o que acontece a cada quadro |
+| `src/entrada.c` | Joystick e varredura: o que está escolhido |
+| `src/acoes.c` | O que cada escolha faz |
+| `src/aprende.c` | Frases rápidas que mudam com o uso |
+| `src/paginas.c` | O desenho de cada tela |
+| `src/pecas.c` | Cartão, botão e cabeçalho, usados por todas as telas |
+| `src/temas.c` | Cores |
 | `src/desenho.c` | Letras, cartões e símbolos |
 | `src/voz.c` | Toca as gravações |
 | `src/dados.c` | Palavras, ajustes e o que a pessoa guardou |
@@ -56,7 +62,9 @@ Para gravar, o programa escreve um arquivo novo e só então troca pelo antigo. 
 ### Imagem
 
 - A tela é desenhada em 854 × 480, 16 bits por ponto. É a medida exata da tela do console, então nada é esticado.
-- Só redesenha quando algo muda. O driver pode descartar um quadro, por isso cada mudança é enviada 8 vezes.
+- As contas repetidas ficam guardadas: a medida de cada texto, a posição de cada letra e as sugestões do dicionário.
+- Só redesenha o que muda. Ao andar com o joystick, são refeitos o cartão que era o escolhido, o novo e o centro da Roda. O programa de testes confere, a cada movimento, se o resultado é igual ao de desenhar a tela inteira.
+- O driver pode descartar um quadro, por isso cada mudança é enviada 8 vezes.
 - Os símbolos ficam guardados em um tamanho só. O programa os diminui e lembra dos 96 últimos.
 
 ### Voz
@@ -65,11 +73,21 @@ O console não tem força para gerar voz natural. Então as falas são gravadas 
 
 As frases são gravadas 22% mais devagar que o normal da voz, para quem ouve entender bem. A voz de criança é a voz adulta com o tom e o timbre mudados pelo [WORLD](https://github.com/mmorise/World), sem acelerar a fala.
 
-Um reconhecedor de fala (Vosk) ouviu 160 frases de cada voz e acertou 94% das palavras da adulta e 92% da de criança.
+Todas as falas têm o mesmo volume médio. Igualar só o pico deixava até 7 dB de diferença entre elas; agora são menos de 2 dB.
+
+A campainha não é uma gravação: o programa calcula as duas notas na hora.
+
+Um reconhecedor de fala (Vosk) ouviu 160 frases de cada voz e acertou 92% das palavras da adulta e 91% da de criança.
 
 ### Joystick
 
 O joystick do SF3000 é digital: cada direção só liga ou desliga. Ao soltar uma diagonal, um lado quase sempre solta antes do outro. Por isso o programa espera mais um pouco antes de aceitar uma direção que é só "metade" da anterior.
+
+Na Roda, empurrar de novo para a direita leva aos botões, e para cima, à campainha. Os dois empurrões precisam de 0,2 segundo de intervalo: menos que isso é tratado como tremor.
+
+### Gravar sem atrapalhar
+
+Gravar no cartão pode levar um instante, e o som sai do mesmo lugar. Por isso ajustes e frases usadas só são gravados quando a voz está em silêncio e ninguém mexe no controle há meio segundo.
 
 ### Sem ponto flutuante
 
@@ -89,4 +107,4 @@ Do registro da versão 0.2.0, em 24/12/2026:
 
 ## Quando algo não funciona
 
-Coloque o cartão no computador e abra `comunica/diagnostico.txt`. Ele mostra se a imagem foi aceita, quantas falas foram achadas, a velocidade, cada botão apertado, os programas abertos e os erros ao gravar.
+Coloque o cartão no computador e abra `comunica/diagnostico.txt`. Ele mostra se a imagem foi aceita, quantas falas foram achadas, a velocidade, cada botão apertado, o tempo gasto para desenhar e tocar, os programas abertos e os erros ao gravar.

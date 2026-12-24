@@ -3,12 +3,9 @@
  *   - botão do programa: neutro; só "Falar" e a frase falada usam o azul principal;
  *   - escolhido: o cartão inteiro inverte e ganha um anel.
  * testes/testar.py confere os contrastes: texto 4,5:1; símbolos, bordas e anel 3:1. */
-typedef struct { uint32_t fundo, borda, simbolo; } Cor;
-typedef struct {
-  uint32_t fundo, tinta, tinta2, prim, prim_tinta, sel, sel_tinta, anel, bom;
-  Cor tipo[N_TIPOS]; /* neutro, pessoa, ação, sentimento, coisa, lugar, conversa */
-} Tema;
-static const Tema TEMAS[4] = {
+#include "telas.h"
+
+const Tema TEMAS[4] = {
   { /* adulto escuro */ 0x0c1824, 0xffffff, 0xb9cadb, 0x2a72c8, 0xffffff, 0xffd54a, 0x0c1824, 0xffffff, 0x3f9468,
     { { 0x1a2b3d, 0x64819f, 0xc6d6e6 }, { 0x4a420f, 0xb09a34, 0xffe27a }, { 0x12382a, 0x3f9468, 0x7fe0a8 }, { 0x15335c, 0x4f86cc, 0x9ccbff },
       { 0x57290c, 0xc8743a, 0xffb27a }, { 0x30275a, 0x8470cc, 0xcdbbff }, { 0x47203a, 0xb85c94, 0xffa8d2 } } },

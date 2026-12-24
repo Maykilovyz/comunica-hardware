@@ -124,6 +124,13 @@ def main():
         destino.parent.mkdir(parents=True, exist_ok=True)
         if destino.exists() and destino.stat().st_size == o.stat().st_size and sha(destino) == sha(o):
             continue
+        if destino.exists() and destino.name.startswith("palavras"):  # alguém pode ter mudado as palavras no cartão: guarda antes de trocar
+            n, copias = 1, [f.read_bytes() for f in destino.parent.glob(destino.stem + "-anterior*.txt")]
+            while (guarda := destino.with_name(f"{destino.stem}-anterior{n if n > 1 else ''}.txt")).exists():
+                n += 1
+            if destino.read_bytes() not in copias:
+                shutil.copyfile(destino, guarda)
+                print(f"as palavras que estavam no cartão ficaram em comunica/{guarda.name}")
         print(f"gravando {d} ({o.stat().st_size / 1e6:.1f} MB)", flush=True)
         shutil.copyfile(o, destino)
         gravados.append((o, destino))

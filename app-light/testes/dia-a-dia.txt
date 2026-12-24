@@ -1,0 +1,110 @@
+# Um dia comum de conversa, para medir quantos gestos cada frase custa (testes/esforco.py).
+# É uma estimativa feita para comparar versões do programa, não um registro de pessoas reais. Pode editar.
+#   vezes por dia | palavras escolhidas, na ordem | outras formas de dizer o mesmo (separadas por ;)
+
+[adulto]
+10 | Sim
+8 | Não
+4 | Obrigado
+1 | Por favor
+1 | Bom dia
+1 | Boa noite
+0.5 | Boa tarde
+1.5 | Oi
+1 | Tudo bem?
+0.7 | Tchau
+4 | Quero, Água | Eu, Quero, Água
+1.5 | Quero, Café | Eu, Quero, Café
+1.5 | Quero, Comer | Eu, Quero, Comer; Estou, Com fome
+3 | Quero, Banheiro | Preciso, Banheiro; Eu, Preciso, Banheiro
+1 | Quero, Tomar banho | Preciso, Tomar banho
+1.5 | Quero, Assistir | Quero, Televisão
+0.7 | Quero, Ouvir música
+1 | Quero, Descansar
+1 | Quero, Dormir
+0.7 | Quero, Deitar
+0.7 | Quero, Sentar
+1.5 | Quero, Mudar de posição | Preciso, Mudar de posição
+0.7 | Estou, Com dor
+0.5 | Estou, Com dor, Nas costas
+0.3 | Estou, Com dor, Na cabeça
+0.5 | Estou, Com frio
+0.5 | Estou, Com calor
+0.7 | Estou, Cansado
+1 | Estou, Bem
+1 | Preciso, Ajuda
+0.7 | Preciso, Remédio
+1 | Não entendi | Não, Entendi
+1 | Pode repetir? | Você, Pode, Repetir
+2 | Espere, por favor | Você, Pode, Esperar
+1 | Não, Quero | Não quero
+0.7 | Não, Gosto | Não gosto
+0.5 | Quero, Sair
+0.5 | Quero, Passear
+0.7 | Quero, Celular
+0.3 | Quero, Ligar
+0.4 | Quero, Mãe
+0.4 | Muito barulho
+0.4 | Quero, Cobertor
+0.3 | Quero, Óculos
+0.4 | Quero, Escovar os dentes
+0.3 | Apague a luz
+0.3 | Abra a janela
+0.4 | Quero ficar sozinho
+0.3 | Te amo
+0.3 | Quero, Casa | Vou, Para casa
+0.4 | Que horas são?
+0.3 | O que é isso?
+0.3 | Quem?
+0.4 | Dói muito
+0.4 | Quero conversar
+0.3 | Muito bom | Gosto
+
+[infantil]
+10 | Sim
+8 | Não
+3 | Oi
+2 | Tchau
+1 | Obrigado
+1 | Por favor
+5 | Quero, Brincar | Eu, Quero, Brincar
+3 | Quero, Água | Eu, Quero, Água
+2.5 | Quero, Banheiro | Preciso, Banheiro; Eu, Quero, Banheiro
+2 | Quero, Colo
+2 | Quero, Mamãe
+1 | Quero, Papai
+1.5 | Estou, Com fome | Quero, Comida
+1 | Quero, Desenhar
+1.5 | Quero, Assistir
+1 | Quero, Ouvir música
+3 | De novo
+2 | Acabou
+1 | Não, Gosto | Não gosto
+1 | Não, Quero | Não quero
+1 | É meu
+1.5 | Me dá
+1.5 | Olha!
+0.5 | Estou, Com medo
+0.6 | Estou, Com dodói
+0.4 | Estou, Com dodói, Na barriga
+1 | Estou, Com sono
+1 | Quero, Abraço
+0.7 | Te amo
+1.5 | Quero, Mais
+0.7 | Quero, Suco
+0.7 | Quero, Leite
+0.6 | Quero, Biscoito
+0.6 | Quero, Ler um livro
+0.7 | Quero, Celular
+0.7 | Cadê?
+0.5 | Quero, Passear
+0.5 | Vou, Escola
+0.5 | Quero, Tomar banho
+0.5 | Preciso, Ajuda
+0.5 | Estou, Feliz
+0.4 | Estou, Triste
+0.4 | Estou, Bravo
+0.4 | Está quente
+0.3 | Não, Entendi | Não entendi
+0.5 | Vem comigo
+0.3 | Quero, Parque

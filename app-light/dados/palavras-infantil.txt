@@ -1,17 +1,28 @@
 # Vocabulário da VERSÃO INFANTIL do Comunica para o SF3000. As regras são as mesmas de palavras.txt:
-#   Palavra | figura | forma feminina        [categoria], [depois], [frases] e [desafios]
+#   Palavra | figura | forma feminina        [categoria], [depois], [respostas], [rapidas], [frases] e [desafios]
 # Na Roda de 4, cada tela mostra 4 palavras, nesta ordem: em cima, direita, baixo e esquerda.
 
 [categoria] Conversa | balao
 Oi | oi
 Tchau | tchau
+De novo | repetir
+Acabou | acabou
 Sim | sim
 Não | nao
 Por favor | porfavor
 Obrigado | coracao | Obrigada
+Olha! | olhar
+Me dá | quero
+É meu | eu
+Cadê? | quem
 Desculpa | desculpa
 Pare | pare
-Mais | mais-p
+Bom dia | hoje
+Boa noite | sono
+Não entendi | naoentendi
+Que legal! | feliz
+Não gostei | naogosto
+Te amo | gosto
 
 [categoria] Pessoas | pessoas
 Eu | eu
@@ -20,6 +31,8 @@ Mamãe | mae
 Papai | pai
 Vovó | vovo-ela
 Vovô | vovo-ele
+Irmão | irmao
+Irmã | irma
 Amigo | amigo
 Professora | professor
 
@@ -39,10 +52,13 @@ Bem | bem
 Água | agua
 Suco | suco
 Leite | leite
+Biscoito | biscoito
 Fruta | fruta
 Pão | pao
 Banana | banana
 Maçã | maca
+Doce | doce
+Sorvete | sorvete
 Comida | comida
 
 [categoria] Cuidados | colo
@@ -54,15 +70,24 @@ Dormir | dormir
 Remédio | remedio
 Descansar | descansar
 Tomar banho | banho
+Xixi | xixi
+Cocô | coco
+Escovar os dentes | escova
+Trocar de roupa | roupa
 
 [categoria] Brincadeiras | brincar
 Brincar | brincar
 Desenhar | desenhar
 Ouvir música | musica
 Assistir | assistir
-Passear | passear
+Bola | bola
+Boneca | boneca
+Carrinho | passear
+Celular | celular
 Jogar | jogar
 Ler um livro | livros
+Passear | vou
+Dançar | dancar
 
 [categoria] Lugares | casa
 Casa | casa
@@ -81,16 +106,57 @@ Perna | perna
 Braço | braco
 Ouvido | ouvido
 Pé | pe
+Mão | mao
+Olho | olho
 
 [depois] inicio
-Eu | eu
+Sim | sim
 Quero | quero
+Não | nao
+Estou | estou
+Não quero | naoquero
+Eu | eu
+Preciso | preciso
+Pare | pare
+Gosto | gosto
+Você | voce
+Não gosto | naogosto
+Vou | vou
+
+[respostas]
 Sim | sim
 Não | nao
-Preciso | preciso
-Estou | estou
-Você | voce
 Oi | oi
+Tchau | tchau
+De novo | repetir
+Acabou | acabou
+Por favor | porfavor
+Obrigado | coracao | Obrigada
+Olha! | olhar
+Me dá | quero
+É meu | eu
+Cadê? | quem
+Desculpa | desculpa
+Pare | pare
+Bom dia | hoje
+Boa noite | sono
+Não entendi | naoentendi
+Que legal! | feliz
+Não gostei | naogosto
+Te amo | gosto
+
+[chamar]
+Vem aqui, por favor!
+
+[rapidas]
+Oi | oi
+De novo | repetir
+Tchau | tchau
+Acabou | acabou
+Me ajuda | ajuda
+Olha! | olhar
+Obrigado | coracao | Obrigada
+Vem brincar? | brincar
 
 [depois] eu
 Quero | quero
@@ -106,13 +172,17 @@ Brincar | brincar
 Comida | comida
 Banheiro | banheiro
 Colo | colo
-Dormir | dormir
 Mamãe | mae
-Desenhar | desenhar
 Assistir | assistir
-Passear | passear
-Ouvir música | musica
+Mais | mais-p
+Dormir | dormir
+Desenhar | desenhar
 Abraço | abraco
+Papai | pai
+Passear | vou
+Ouvir música | musica
+Suco | suco
+Celular | celular
 
 [depois] preciso
 Ajuda | ajuda
@@ -131,6 +201,10 @@ Com sono | sono
 Com sede | sede
 Com medo | medo
 Bravo | bravo | Brava
+Com frio | frio
+Com calor | calor
+Cansado | cansado | Cansada
+Bem | bem
 
 [depois] com dodói
 Na barriga | barriga
@@ -230,6 +304,23 @@ Sono | sono | Estou com sono
 Casa | casa | Quero ir para casa
 Oi! | oi | Oi, tudo bem?
 Te amo | gosto | Eu te amo
+De novo | repetir | De novo, de novo!
+Acabou | acabou | Acabou
+Não gostei | naogosto | Eu não gostei
+Quero mais | mais-p | Quero mais, por favor
+Xixi | xixi | Quero fazer xixi
+Cocô | coco | Quero fazer cocô
+É a minha vez | eu | Agora é a minha vez
+Vem comigo | vou | Vem comigo
+História | livros | Conta uma história para mim?
+Abraço | abraco | Quero um abraço
+Medo | medo | Estou com medo. Fica comigo?
+Frio | frio | Estou com frio
+Calor | calor | Está muito quente
+Bom dia | hoje | Bom dia!
+Boa noite | sono | Boa noite, dorme bem
+Meu nome | feliz | Oi! Eu falo com o Guri. Vamos ser amigos?
+Me espera | esperar | Me espera, eu estou escolhendo as palavras
 
 [desafios]
 Você está com sede. O que você quer dizer? | agua | Eu, Quero, Água

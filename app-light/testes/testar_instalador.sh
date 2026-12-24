@@ -12,6 +12,8 @@ test -s "$C/comunica/palavras-infantil.txt" && test -s "$C/comunica/vozes-infant
 echo "claro=1" > "$C/comunica/ajustes.txt"; echo "xp=300" > "$C/comunica/ajustes-infantil.txt"; echo infantil > "$C/comunica/versao.txt"
 python3 "$AQUI/ferramentas/instalar.py" "$C" --obra "$OBRA" --teste --sem-abrir-sozinho | grep -q gravando && { echo "regravou sem precisar"; exit 1; }
 grep -q 'autorun file="" driver=""' "$C/cubegm/setting.xml"; grep -q claro=1 "$C/comunica/ajustes.txt"; grep -q xp=300 "$C/comunica/ajustes-infantil.txt"; grep -q infantil "$C/comunica/versao.txt"
+echo "# mudei aqui" >> "$C/comunica/palavras.txt"; echo "1 | 0 | Oi" > "$C/comunica/uso.txt"
+python3 "$AQUI/ferramentas/instalar.py" "$C" --obra "$OBRA" --teste > /dev/null; grep -q "mudei aqui" "$C/comunica/palavras-anterior.txt"; ! grep -q "mudei aqui" "$C/comunica/palavras.txt"; grep -q Oi "$C/comunica/uso.txt" && echo "palavras mudadas no cartão ficam guardadas"
 python3 "$AQUI/ferramentas/instalar.py" "$C" --desfazer --teste
 rm -rf "$C/comunica"; diff -r "$C" "$C.antes" && echo "desfazer devolve o cartão idêntico"
 mkdir -p "$C/FC"; for i in $(seq 120); do echo x > "$C/FC/$i.nes"; done

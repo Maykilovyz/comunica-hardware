@@ -14,8 +14,8 @@ O que já foi feito, por quê, e o que ainda falta. Cada etapa tem um resumo em 
 
 **[Comunica light](../app-light/)**
 
-- Hoje: funcionando no console SF3000. O visual da versão 0.3.0 foi aprovado e não muda por enquanto.
-- Falta: medir a velocidade da 0.3.0 no aparelho, como foi feito com a 0.2.0.
+- Hoje: a versão 0.4.0 funciona no console SF3000 e foi aprovada. Ela exige cerca de metade dos gestos da anterior para falar.
+- Falta: medir a velocidade da 0.4.0 no aparelho e conferir a lista de falas do dia a dia com pessoas que usam CAA.
 
 **[Controle de joystick](../controle/)**
 
@@ -42,6 +42,14 @@ O que já foi feito, por quê, e o que ainda falta. Cada etapa tem um resumo em 
 ## Linha do tempo
 
 Da etapa mais recente para a mais antiga.
+
+### 24/12/2026: Comunica light pede menos esforço (0.4.0)
+
+**Em poucas palavras.** Dizer uma frase comum caiu de 12 gestos para 5 ou 6. "Sim" e "Não" são falados na hora. Uma página de frases rápidas aprende o que a pessoa mais diz. Um sininho chama quem está em outro cômodo. Entraram palavras do dia a dia que faltavam, como "Bom dia", "Não entendi" e "Pode me ajudar?".
+
+**Detalhe técnico.** As ideias foram simuladas com 30 dias de uso antes de entrar no programa, e 97 falas foram conferidas no programa real. O desenho ficou 3,7 vezes mais rápido, porque só o que muda é refeito. São 19.688 falas gravadas, todas com o mesmo volume. O código das telas foi dividido em seis partes. Passam 101 testes automáticos.
+
+**Ver:** [estudo de esforço](../app-light/docs/ESTUDO-ESFORCO.md) e [o que mudou](../app-light/CHANGELOG.md)
 
 ### 24/12/2026: páginas do projeto consertadas
 
@@ -158,13 +166,15 @@ Da etapa mais recente para a mais antiga.
 | 300 quadros (o ideal é 5 s) | 5,03 s |
 | Memória livre | 162 MB de 173 MB |
 
-**No computador, com a versão 0.3.0**
+**No computador, com a versão 0.4.0**
 
 | O que | Resultado |
 |---|---|
-| Falas gravadas | 16.619 |
-| Palavras que um reconhecedor de fala entendeu, em 160 frases por voz | 94% na voz adulta e 92% na infantil |
-| Testes automáticos | 85 de 85, sendo 3 em um emulador do processador do console |
+| Gestos para dizer uma fala comum | 5 a 6, contra 11 a 12 na 0.3.0 ([como foi medido](../app-light/docs/ESTUDO-ESFORCO.md)) |
+| Tempo para refazer a imagem | 3,7 vezes menor que na 0.3.0 |
+| Falas gravadas | 19.688 |
+| Palavras que um reconhecedor de fala entendeu, em 160 frases por voz | 92% na voz adulta e 91% na infantil |
+| Testes automáticos | 101 de 101, sendo 3 em um emulador do processador do console |
 
 **No controle de joystick**
 

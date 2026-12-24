@@ -59,7 +59,7 @@ class App:
         if ajustes:
             (self.dir / ("ajustes" + fim)).write_bytes(ajustes if isinstance(ajustes, bytes) else ajustes.replace(" ", "\n").encode())
         for nome, conteudo in arquivos.items():
-            f = self.dir / (nome.replace("_", "-") + (fim if nome in ("palavras", "ajustes", "favoritas", "minhas_palavras") else ".txt"))
+            f = self.dir / (nome.replace("_", "-") + (fim if nome in ("palavras", "ajustes", "favoritas", "minhas_palavras", "uso") else ".txt"))
             if f.is_symlink():
                 f.unlink()
             f.write_bytes(conteudo if isinstance(conteudo, bytes) else conteudo.encode())
@@ -176,13 +176,20 @@ def abre_tela(app, qual):
     return app.e
 
 
+def eu(a):
+    """"Eu" fica na terceira página do começo da Roda de 8: centro, centro, em cima."""
+    a.faz("b", "b", "j CIMA")
+    assert a.e["nome"] == "Eu", a.e
+    a.faz("b")
+    assert a.e["frase"] == "Eu", a.e
+
+
 @teste
 def monta_e_fala_pela_roda():
     a = App()
     a.comeca()
-    a.faz("j CIMA")
-    assert a.e["nome"] == "Eu", a.e
-    a.faz("b", "j CIMA", "b", "j BAIXO")
+    eu(a)
+    a.faz("j CIMA", "b", "j BAIXO")
     assert a.e["nome"] == "Banheiro", a.e
     a.faz("b")
     assert a.e["frase"] == "Eu Quero Banheiro"
@@ -194,8 +201,8 @@ def monta_e_fala_pela_roda():
     assert a.e["exibindo"] == "Eu quero ir ao banheiro.", ("FALAR de novo repete a frase", a.e)
     a.faz("w 400")
     assert not a.e["exibindo"], "a frase deve sair sozinha da tela"
-    a.faz("j CIMA", "b")
-    assert a.e["frase"] == "Eu", "depois de falar, começa outra frase"
+    a.faz("j DIR", "b")
+    assert a.e["frase"] == "Quero", "depois de falar, começa outra frase"
     a.fim()
 
 
@@ -205,11 +212,15 @@ def diagonais_e_soltar_torto():
     a.comeca()
     esperado = {"CIMA": 100, "DIR": 101, "BAIXO": 102, "ESQ": 103, "CIMA+DIR": 104, "BAIXO+DIR": 105, "BAIXO+ESQ": 106, "CIMA+ESQ": 107}
     for d, foco in esperado.items():
-        a.faz("j " + d)
+        a.faz("s " + d + " 8")
         assert a.e["foco"] == foco, (d, a.e)
-        if foco != 101:
-            a.faz("j " + d)  # repetir não pode mudar nada (só a direita sai da roda)
-            assert a.e["foco"] == foco, ("repetido", d, a.e)
+        a.faz("s " + d + " 5", "s " + d + " 8")  # repetir logo em seguida é tremor: não pode mudar nada
+        assert a.e["foco"] == foco, ("repetido", d, a.e)
+    for d, sai in (("DIR", 4), ("CIMA", 18)):  # com calma, direita sai para os botões e cima vai para a campainha
+        a.faz("w 20", "j BAIXO", "w 20", "j " + d, "w 20", "j " + d)
+        assert a.e["foco"] == sai, (d, a.e)
+        a.faz("w 20", "j " + ("ESQ" if d == "DIR" else "BAIXO"))
+        assert a.e["foco"] == 17, ("deve voltar ao centro da roda", a.e)
     a.faz("j ESQ", "s CIMA+DIR 12")
     a.faz("j ESQ")
     a.p.stdin.write("s CIMA+DIR 12\n")
@@ -224,7 +235,7 @@ def segurar_nao_repete():
     a.faz("s DIR 200")
     assert a.e["foco"] == ini + 1, a.e
     a.faz("m 300")
-    assert a.e["frase"].count(" ") == 0 and a.e["frase"], ("segurar o botão escolheu mais de uma vez", a.e)
+    assert a.e["frase"] == "Quero" and a.e["itens"] > 10, ("segurar o botão escolheu mais de uma vez", a.e)
     a.fim()
     a = App("modo=2 segurar=1")
     a.comeca()
@@ -238,9 +249,9 @@ def tremor_no_botao():
     a = App("modo=2 pausa=3")
     a.comeca()
     a.faz("w 80", "m 2", "m 2")
-    n1 = a.e["frase"].split()
-    a.faz("w 80", "m 2")
-    assert len(n1) == 1 and len(a.e["frase"].split()) == 2, (n1, a.e)
+    n1 = a.e["dita"]
+    a.faz("w 80", "j DIR", "m 2", "m 2")
+    assert n1 == "Sim" and a.e["frase"] == "Quero", (n1, a.e)
     a.fim()
 
 
@@ -248,10 +259,10 @@ def tremor_no_botao():
 def so_o_botao_a():
     a = App("botao=1")
     a.comeca()
-    a.faz("j CIMA", "b B", "b X", "b Y", "b START", "b L")
+    a.faz("j DIR", "b B", "b X", "b Y", "b START", "b L")
     assert a.e["frase"] == "", a.e
     a.faz("b A")
-    assert a.e["frase"] == "Eu", a.e
+    assert a.e["frase"] == "Quero", a.e
     a.fim()
 
 
@@ -259,8 +270,8 @@ def so_o_botao_a():
 def select_nunca_confirma():
     a = App()
     a.comeca()
-    a.faz("j CIMA", "b SELECT", "b SELECT+A", "b L", "b R")
-    assert a.e["frase"] == "", a.e
+    a.faz("j DIR", "b SELECT", "b SELECT+A", "b L", "b R")
+    assert a.e["frase"] == "" and a.e["dita"] == "", a.e
     a.fim()
 
 
@@ -287,7 +298,7 @@ def joystick_alcanca_tudo_e_tudo_tem_voz(qual):
         if qual == "comunicar" and modo == "3":
             total += len([i for i in nomes if i >= 100]) - 1  # o carrossel mostra um alvo por vez
         if qual == "ajustes":
-            assert len([i for i in nomes if i >= 100]) == (12 if versao == "infantil" else 11), nomes  # todas as abas
+            assert len([i for i in nomes if i >= 100]) == (13 if versao == "infantil" else 12), nomes  # todas as abas
         assert len(nomes) >= total, f"{qual} {modo}: alcança {len(nomes)} de {total}: {nomes}"
         voz = GRAVADAS["adulto"] if qual == "letras" else GRAVADAS[versao]  # o dicionário só existe na voz adulta
         mudos = [v for v in nomes.values() if v and resumo(chave(v)) not in voz and len(v) > 2
@@ -316,6 +327,34 @@ def todas_as_listas(qual):
         assert not c, f"texto cortado: {c}"
 
 
+@para_cada([f"{v} {m}" for v in VERSOES for m in range(4)])
+def toda_sugestao_cabe_no_cartao(qual):
+    """Todas as listas de sugestões, com e sem figuras: põe cada uma no lugar da lista de "Quero" e passa pelas páginas."""
+    versao, modo = qual.split()
+    texto = (DADOS / ("palavras-infantil.txt" if versao == "infantil" else "palavras.txt")).read_text(encoding="utf-8")
+    listas = re.split(r"(?m)^(?=\[)", texto)
+    quero = next(l for l in listas if l.startswith("[depois] quero\n"))
+    todas = [l.split("\n", 1)[1].strip() for l in listas if re.match(r"\[(depois|categoria|rapidas|respostas)", l)]
+    junto = "\n".join(dict.fromkeys(x for l in todas for x in l.split("\n")))  # sem repetir
+    for fem, fig in ((0, 1), (1, 0)):
+        a = App(f"modo={modo} figuras={fig} feminino={fem} falar_palavra=0", versao=versao, palavras=texto.replace(quero, "[depois] quero\n" + junto + "\n\n"))
+        a.comeca()
+        if modo == "2":
+            a.vai_a(101)
+        else:
+            a.faz("j DIR")
+        a.faz("b")
+        assert a.e["frase"] == "Quero" and a.e["itens"] > 90, a.e
+        n, p = a.e["itens"], (8, 4, 11, 1)[int(modo)]
+        for k in range((n + p - 1) // p - 1):
+            if modo == "2" and not k:
+                a.vai_a(3)
+            a.faz("j DIR" if modo == "3" else "b")
+            assert a.e["pag"] == (0 if modo == "3" else k + 1), a.e
+        c = a.fim()
+        assert not c, f"texto cortado ou pequeno: {c}"
+
+
 @para_cada([f"{v} {m}" for v in VERSOES for m in range(3)])
 def cada_categoria_abre(qual):
     versao, resto = qual.split()
@@ -325,20 +364,23 @@ def cada_categoria_abre(qual):
         a.vai_a(3)
         while a.e["cat"] != -2:
             a.faz("b")
+        while k >= 11 * (a.e["pag"] + 1):  # a segunda página de categorias
+            a.vai_a(3)
+            a.faz("b")
         a.vai_a(100 + k)
         nome = a.e["nome"]
         a.faz("b")
         assert a.e["tela"] == "letras" if nome == "Letras" else a.e["cat"] == k, (nome, a.e)
         if a.e["tela"] == "comunicar":
             a.faz("b")
-            assert a.e["frase"], a.e
+            assert a.e["frase"] or a.e["dita"], a.e
         a.fim()
 
 
 @para_cada(VERSOES)
 def todas_as_palavras_tem_voz(versao):
-    cat, dep, frases, desafios = VOCAB[versao]
-    t = [p for l in [*cat.values(), *dep.values()] for par in l for p in par if p] + list(cat)
+    cat, dep, frases, desafios, soltas = VOCAB[versao]
+    t = [p for l in [*cat.values(), *dep.values(), *soltas.values()] for par in l for p in par if p] + list(cat)
     t += [p for f in frases for p in f if p] + [d for d, _ in desafios] + [" ".join(a) for _, a in desafios]
     if versao == "infantil":
         t.append("guri ola")
@@ -386,7 +428,7 @@ def troca_de_versao_nao_mistura_nada():
     foto(a, "infantil-sem-favoritas")
     assert not any(100 <= i < 200 for i in mapear(a)), "favorita do adulto apareceu na criança"
     ate(a, 6)
-    ate(a, 100)
+    ate(a, 101)
     assert a.e["frase"], a.e
     da_crianca = a.e["frase"]
     ate(a, 5), ate(a, 105), ate(a, 100)
@@ -423,15 +465,13 @@ def troca_de_versao_so_com_um_botao():
 def guri_cresce_com_as_frases():
     a = App("xp=20", versao="infantil")
     a.comeca()
-    a.faz("j CIMA", "b", "j CIMA", "b", "j CIMA", "b")
+    a.faz("b", "b", "j DIR", "b", "j CIMA", "b", "j CIMA", "b")  # terceira página da Roda de 4
     assert a.e["frase"] == "Eu Quero Brincar", a.e
     ate(a, 1, escolhe=False)
     a.faz("b")
     assert a.e["exibindo"] == "Eu quero brincar." and (a.e["xp"], a.e["fase"]) == (31, 1), a.e
     foto(a, "guri-cresceu")
-    a.faz("b", "w 20")
-    ate(a, 1, escolhe=False)
-    a.faz("b")
+    a.faz("b", "w 20", "j DIR", "j DIR", "b")
     assert a.e["xp"] == 31, ("repetir a mesma frase logo depois não dá ponto", a.e)
     a.faz("b", "w 500")
     ate(a, 1, escolhe=False)
@@ -469,10 +509,10 @@ def cada_versao_com_a_sua_voz():
     for nome, versao, ajuste in (("adulto", "adulto", ""), ("crianca", "infantil", ""), ("crianca com voz adulta", "infantil", "voz_adulta=1")):
         a = App(ajuste, versao=versao)
         a.comeca()
-        a.faz("w 60")
+        a.faz("w 400")  # a saudação do Guri continua depois da abertura
         f = a.dir / "som.pcm"
-        a.faz(f"som {f}", "j CIMA", "b", "w 90", "som fim")
-        assert a.e["frase"] == "Eu", a.e
+        a.faz(f"som {f}", "j DIR", "b", "w 90", "som fim")
+        assert a.e["frase"] == "Quero", a.e
         s = f.read_bytes()
         v = struct.unpack(f"<{len(s) // 2}h", s)[::2]
         assert max(map(abs, v)) > 9000, "mudo"
@@ -496,6 +536,134 @@ def escreve_com_letras_e_guarda():
     a.vai_a(8)
     a.faz("b")
     assert a.e["tela"] == "comunicar" and a.e["frase"] == "ana", a.e
+    a.fim()
+
+
+@para_cada(VERSOES)
+def respostas_saem_na_hora(versao):
+    """Sim, Não e Sim outra vez: dois gestos cada, sem passar por Falar e sem a tela mudar de lugar."""
+    a = App(versao=versao)
+    a.comeca()
+    for d, nome in (("CIMA", "Sim"), ("BAIXO", "Não"), ("CIMA", "Sim")):
+        a.faz("j " + d, "b")
+        assert (a.e["dita"], a.e["frase"], a.e["exibindo"], a.e["foco"]) == (nome, "", "", 17), a.e
+    a.faz("j BAIXO", "b", "j DIR", "b")
+    assert a.e["frase"] == "Quero", ("responder Não e depois pedir água não pode virar 'Não quero água'", a.e)
+    a.fim()
+
+
+@para_cada(VERSOES)
+def rapidas_aprendem_sem_baguncar(versao):
+    p = 8 if versao == "adulto" else 4
+    a = App(versao=versao)
+    a.comeca()
+
+    def pagina():
+        """Os nomes da página de frases rápidas, na ordem dos lugares."""
+        a.faz("b")
+        r = []
+        for d in ("CIMA", "DIR", "BAIXO", "ESQ", "CIMA+DIR", "BAIXO+DIR", "BAIXO+ESQ", "CIMA+ESQ")[:p]:
+            a.faz("j " + d)
+            r.append(a.e["nome"])
+        while a.e["pag"] or a.e["cat"] != -1 or a.e["foco"] != 17:
+            a.vai_a(17)
+            a.faz("b") if a.e["pag"] or a.e["cat"] != -1 else None
+        return r
+
+    def fala():  # Quero, Água, Falar
+        a.faz("j DIR", "b", "j CIMA" if p == 8 else "j DIR", "b", "j CIMA", "b")
+        assert a.e["exibindo"] == "Quero água.", a.e
+        dita = a.e["exibindo"].rstrip(".")
+        a.faz("b", "w 500")
+        return dita
+
+    antes = pagina()
+    dita = fala()
+    assert pagina() == antes, "uma vez só não pode mexer na página"
+    fala()
+    depois = pagina()
+    mudou = [i for i in range(8 if p == 8 else 4) if antes[i] != depois[i]]
+    if p == 8:
+        assert mudou == [7] and depois[7] == dita, (antes, depois)
+    fala(), fala()
+    assert pagina() == depois, "quem já entrou não muda de lugar"
+    a.faz("w 300")
+    fim = "-infantil.txt" if versao == "infantil" else ".txt"
+    s = (a.dir / ("uso" + fim)).read_text()
+    assert s.startswith("4 | 7 | Quero "), s
+    a.fim(guarda=True)
+    a = App(versao=versao, pasta=a.dir)  # desliga e liga
+    a.comeca()
+    assert pagina() == depois
+    a.fim()
+    a = App("aprende=0", versao=versao, uso="9 | 0 | Quero Suco\n")
+    a.comeca()
+    assert pagina() == antes, "com 'Fixas', a página é a de fábrica"
+    a.fim()
+
+
+@teste
+def campainha_chama_ate_alguem_vir():
+    a = App()
+    a.comeca()
+    f = a.dir / "som.pcm"
+    a.faz("w 20", "j CIMA", "w 20", "j CIMA", "w 5")
+    assert a.e["nome"] == "Chamar alguém", a.e
+    a.faz(f"som {f}", "b", "b", "w 600", "j DIR", "som fim")  # o segundo toque, logo depois, é tremor
+    assert a.e["chamando"] and a.e["exibindo"], a.e
+    s = f.read_bytes()
+    v = struct.unpack(f"<{len(s) // 2}h", s)[::2]
+    toques = [i for i in range(0, len(v) - 4410, 4410) if max(map(abs, v[i:i + 4410])) > 15000 and max(map(abs, v[max(0, i - 4410):i] or [0])) < 1500]
+    assert len(toques) >= 2, ("tem que tocar de novo sozinha", toques)
+    foto(a, "adulto-chamando")
+    a.faz("b")
+    assert not a.e["chamando"] and not a.e["falando"] and a.e["tela"] == "comunicar", a.e
+    a.faz("w 20", "j CIMA", "w 20", "j CIMA", "w 5", "b", "w 13000")
+    assert not a.e["chamando"], "desiste depois de 3 minutos"
+    a.fim()
+
+
+@teste
+def joystick_repete_a_fala():
+    a = App()
+    a.comeca()
+    a.faz("j DIR", "b", "j CIMA", "b", "j CIMA", "b")
+    assert a.e["exibindo"] == "Quero água.", a.e
+    while a.e["falando"]:
+        a.faz("w 5")
+    a.faz("w 20", "j BAIXO")
+    assert a.e["falando"] and a.e["exibindo"], ("empurrar o joystick fala de novo", a.e)
+    a.faz("b")
+    assert not a.e["exibindo"] and not a.e["falando"], a.e
+    a.faz("w 200")
+    s = (a.dir / "uso.txt").read_text()
+    assert s == "1 | -1 | Quero Água\n", ("ouvir de novo não conta como outra vez", s)
+    a.fim()
+
+
+@teste
+def gravar_espera_o_silencio():
+    """Gravar no cartão prende o som por um instante: não pode acontecer no meio de uma fala."""
+    a = App()
+    a.comeca()
+    a.faz("j DIR", "b", "j CIMA", "b", "j CIMA", "b")
+    while a.e["falando"]:
+        assert not (a.dir / "uso.txt").exists(), "gravou com a voz falando"
+        a.faz("w 3")
+    a.faz("w 200")
+    assert (a.dir / "uso.txt").exists()
+    a.fim()
+
+
+@teste
+def cartao_com_as_palavras_da_versao_antiga():
+    """Quem editou o palavras.txt da 0.3 não tem as seções novas: tudo continua funcionando."""
+    velho = "[categoria] Básico | balao\nEu | eu\nQuero | quero\n[depois] inicio\nEu | eu\nQuero | quero\nSim | sim\n[depois] *\nAgora | agora\n[frases]\nSim | sim | Sim\n"
+    a = App(palavras=velho)
+    a.comeca()
+    a.faz("j BAIXO", "b", "j CIMA", "b")
+    assert a.e["exibindo"].startswith("Sim"), a.e
+    a.faz("b", "w 20", "macaco 4000 5")
     a.fim()
 
 
@@ -528,8 +696,8 @@ def favoritas_guarda_fala_e_apaga():
     a.faz("b")
     assert a.e["exibindo"] == "Quero água.", a.e
     a.faz("b")
-    a.vai_a(12)
-    a.faz("b")
+    assert a.e["tela"] == "comunicar" and a.e["dita"] == "Quero Água", ("depois de falar, a conversa segue na tela Comunicar", a.e)
+    ate(a, 4), ate(a, 31), ate(a, 12)
     a.vai_a(100)
     a.faz("b")
     assert (a.dir / "favoritas.txt").read_text() == "", a.e
@@ -584,7 +752,7 @@ def ajustes_ficam_gravados(versao):
 @teste
 def contraste_das_cores():
     """Texto 4,5:1; símbolos, bordas e anel do escolhido 3:1. Vale para os quatro conjuntos de cores."""
-    fonte = (DADOS.parent / "src/temas.h").read_text(encoding="utf-8")
+    fonte = (DADOS.parent / "src/temas.c").read_text(encoding="utf-8")
     cores = [int(x, 16) for x in re.findall(r"0x([0-9a-f]{6})", fonte[fonte.index("TEMAS[4]"):])]
     assert len(cores) == 4 * 30, len(cores)
 
@@ -618,7 +786,7 @@ def toda_palavra_tem_simbolo_nas_duas_versoes():
             if m := re.match(r"\[(\w+)\](.*)", l):
                 parte = m[1]
                 l = m[2] if parte == "categoria" else ""
-            if l.strip() and l[0] != "#":
+            if l.strip() and l[0] != "#" and parte != "chamar":
                 fig = l.split("|")[1].strip()
                 assert fig in simbolos and simbolos[fig][1], (versao, l)
 
@@ -639,7 +807,7 @@ def varredura_so_com_um_botao(vel):
         espera(lambda e: e["nivel"] == 1 and e["foco"] == (100 if vel == 4 else -1))
         if a.e["nivel"] == 2:
             espera(lambda e: e["foco"] == 101)
-    assert a.e["frase"], a.e
+    assert a.e["frase"] or a.e["dita"], a.e
     espera(lambda e: e["foco"] == 1)
     assert a.e["exibindo"], a.e
     a.fim()
@@ -649,7 +817,8 @@ def varredura_so_com_um_botao(vel):
 def sem_voz_nenhuma():
     a = App(vozes=False)
     a.comeca()
-    a.faz("j CIMA", "b", "j CIMA", "b", "j CIMA", "b", "j CIMA", "b")
+    eu(a)
+    a.faz("j CIMA", "b", "j CIMA", "b", "j CIMA", "b")
     assert a.e["exibindo"] == "Eu quero água", a.e
     a.faz("w 300")
     assert not a.e["exibindo"], a.e
@@ -659,13 +828,13 @@ def sem_voz_nenhuma():
 @teste
 def arquivos_estragados():
     lixo = bytes(range(256)) * 40
-    for f in ({"palavras": lixo}, {"palavras": "[categoria] X\n[depois] inicio\n"}, {"ajustes": lixo}, {"favoritas": lixo},
+    for f in ({"palavras": lixo}, {"palavras": "[categoria] X\n[depois] inicio\n"}, {"ajustes": lixo}, {"favoritas": lixo}, {"uso": lixo}, {"uso": "9 | 3 | \n-5 | 99 | oi\n7 | 2 | Quero Pão\n7 | 2 | Quero Suco\n"},
               {"palavras": lixo, "versao": "infantil"},
               {"minhas_palavras": b"\xff\xc3\n\xe2\x82\n" + b"a" * 3000 + b"\n"}, {"dicionario": lixo}):
         a = App(**f)
         a.comeca()
-        a.faz("j CIMA", "b")
-        assert a.e["frase"] == "Eu", (f.keys(), a.e)
+        a.faz("j DIR", "b")
+        assert a.e["frase"] == "Quero", (f.keys(), a.e)
         a.faz("macaco 3000 7")
         a.fim()
     a = App()
@@ -703,6 +872,7 @@ def macaco(i):
     for k in range(6):
         a.faz(f"macaco 9000 {i * 100 + k}")
     c = a.fim()
+    c = {x for x in c if len(x) < 90}  # frase rápida enorme, montada ao acaso, termina em reticências
     assert not c, f"texto cortado: {c}"
 
 
