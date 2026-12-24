@@ -88,7 +88,7 @@ def main():
         figura(nome, 1, t, MASCARA, MASCARA, adulto(simbolos, m))
         if fl:
             figura(nome, 0, t, COR, COR, infantil(simbolos, fl).tobytes())
-    light = RAIZ / "app-light/assets/imagens"
+    light = RAIZ / "historico/light-raspberry/assets/imagens"
     for i, n in enumerate(GURI, 1):
         figura(f"guri{i}", 0, 0, 230, 230, cabe(Image.open(light / f"{n}.png"), 230, 230).tobytes())
     figura("guricabeca", 0, 0, COR, COR, cabe(Image.open(light / "mascote-cabeca.png"), COR, COR).tobytes())

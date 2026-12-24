@@ -1,4 +1,6 @@
-# Comunica: versão light
+# Comunica light para Raspberry Pi (guardado)
+
+> **Esta versão está guardada.** O Comunica light de agora é o do console SF3000, em [`app-light/`](../../app-light/). Esta aqui continua completa e pode ser retomada se o projeto voltar para um mini computador.
 
 Versão do Comunica para rodar num mini computador (Raspberry Pi), sem internet.
 Os dois perfis continuam: Sênior (`index.html`) e Júnior (`infantil.html`).
@@ -86,4 +88,4 @@ Cópia adaptada do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNI
 
 ## Direitos de uso
 
-O app original é da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA). As minhas adaptações têm todos os direitos reservados. Veja [Direitos de uso](../README.md#direitos-de-uso) no README principal.
+O app original é da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA). As minhas adaptações têm todos os direitos reservados. Veja [Direitos de uso](../../README.md#direitos-de-uso) no README principal.

@@ -266,7 +266,7 @@ def main():
     ap.add_argument("--saida", required=True)
     ap.add_argument("--vocabulario", default=AQUI.parent / "dados/palavras.txt")
     ap.add_argument("--infantil", default=AQUI.parent / "dados/palavras-infantil.txt")
-    ap.add_argument("--guri", default=AQUI.parent.parent / "app-light/assets/audio/fala-guri.mp3", help="a fala do Guri na abertura")
+    ap.add_argument("--guri", default=AQUI.parent.parent / "historico/light-raspberry/assets/audio/fala-guri.mp3", help="a fala do Guri na abertura")
     ap.add_argument("--minhas", nargs="*", default=[], help="minhas-palavras.txt e minhas-palavras-infantil.txt do cartão, para gravar também as palavras da pessoa")
     ap.add_argument("--frequencia")
     ap.add_argument("--palavras", type=int, default=9000)
