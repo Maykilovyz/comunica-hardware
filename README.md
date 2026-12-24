@@ -42,3 +42,12 @@ Sem o controle, dá para ver a interface pelo link acima ou rodando `python3 -m 
 O Comunica nasceu no [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA), de **claradeaquinno, Felipe Braga e Tayssa Beatriz**. O app, as figuras e a identidade visual vêm de lá. As pastas `app-com-controle/`, `app-light/` e `historico/` são cópias desse app com as adaptações descritas no README de cada uma.
 
 A nova interface, o controle e o visualizador 3D são de [Mayke Wendrell](https://github.com/Maykilovyz).
+
+## Licença
+
+O que é meu aqui está sob a licença [MIT](LICENSE): `controle/`, `controle-3d/`, o código de `interface/` e as adaptações que fiz nas outras pastas.
+
+**A licença não cobre o que é de outras pessoas:**
+
+- O app original em `app-com-controle/`, `app-light/` e `historico/`, e as figuras e a identidade visual do Comunica (inclusive em `interface/img/`), são da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA). Para reutilizar, fale com ela.
+- O MediaPipe, em `app-com-controle/mediapipe/`, é do Google e segue a licença própria dele.
