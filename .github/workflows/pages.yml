@@ -1,9 +1,9 @@
-# Publica a interface e o visualizador 3D no GitHub Pages.
+# Publica no GitHub Pages as partes do projeto que abrem no navegador (veja site/montar.sh).
 name: Publicar site
 on:
   push:
     branches: [main]
-    paths: ["interface/**", "controle-3d/**", ".github/workflows/pages.yml"]
+    paths: ["interface/**", "controle-3d/**", "app-com-controle/**", "historico/**", "site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,10 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Montar o site
-        run: |
-          mkdir -p _site/controle-3d
-          cp -r interface/index.html interface/pictogramas.js interface/img interface/docs _site/
-          cp controle-3d/index.html controle-3d/controle.glb _site/controle-3d/
+        run: sh site/montar.sh _site
       - uses: actions/upload-pages-artifact@v3
       - id: pages
         uses: actions/deploy-pages@v4

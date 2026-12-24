@@ -4,6 +4,12 @@ Todas as mudanças importantes do protótipo ficam registradas aqui.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.13.1] - 2026-12-24
+
+### Corrigido
+- **Palavras partidas na roda:** "Obrigado" aparecia como "Obriga-do", e "Preciso", como "Precis-o". Agora a letra encolhe conforme a palavra. Se nem com 12 px couber, a palavra quebra na sílaba, com hífen.
+- **Tela cortada no celular:** o protótipo abria sempre no tamanho do aparelho de 7". Em telas menores, agora abre no tamanho da própria tela, com os controles da demonstração embaixo.
+
 ## [0.13.0] - 2026-12-07
 
 ### Adicionado

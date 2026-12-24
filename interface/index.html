@@ -82,6 +82,13 @@ body {
   .device[data-tam="livre"] { height: max(280px, min(420px, 100dvh - 32px), 100dvh - 190px); min-height: 0; }
 }
 
+/* Celular: o app vem primeiro e ocupa a tela; os controles cinza da demonstração ficam embaixo. */
+@media (max-width: 839px), (max-height: 499px) {
+  .palco { order: -1; }
+  .device[data-tam="livre"] { height: max(280px, calc(100vh - 32px)); min-height: 0; }
+  @supports (height: 100dvh) { .device[data-tam="livre"] { height: max(280px, calc(100dvh - 32px)); } }
+}
+
 /* Cores por perfil e tema. Contornos com contraste >= 3:1 (WCAG 1.4.11). */
 /* Identidade visual do app original (adulto: azul-marinho + azul; infantil: cenário do quarto + amarelo).
    Contornos com contraste >= 3:1 (WCAG 1.4.11); tons originais escurecidos/clareados só onde faltava contraste. */
@@ -754,6 +761,8 @@ svg.li.bi { width: 1.55em; height: 1.55em; }
    ajuste automático só via metade. Com "safe", o que não cabe vai todo para baixo, o ajuste enxerga e diminui a letra. */
 .device .roda-wrap { align-items: safe center; }
 .roda > * { --d: 100cqw; }
+/* Nome na tecla da roda: encolhe pela maior palavra (--L letras). Antes, "Obrigado" virava "Obriga-do". Nunca abaixo de 12 px. */
+.device .roda-tecla .cabe { display: block; font-size: max(12px, min(1em, calc((var(--d) * var(--w) - .35em) / (var(--L, 5) * .62)))); }
 /* Centro da roda: 12 px no mínimo. Só numa roda minúscula (celular de 4" com letra grande, onde a tela já não cabe inteira)
    aceita 11 px, para "Palavras iniciais" não sair do círculo. */
 @container (max-width: 160px) { .device .roda-centro { font-size: 11px; } }
@@ -1123,7 +1132,8 @@ const slotValido = i => Number.isInteger(i) && i >= 2 && i < RAPIDAS.length; // 
   const p = new URLSearchParams(location.search);
   // Só valores conhecidos: um endereço com erro de digitação nunca quebra a tela nem deixa o app sem cor.
   const de = (nome, validos) => (validos.includes(p.get(nome)) ? p.get(nome) : null);
-  S.tam = de('tam', ['800x480', '1024x600', '375x667', 'livre']) || S.tam;
+  // Em tela menor que o aparelho de 7" (celular), abre no tamanho da própria tela; antes o aparelho aparecia cortado.
+  S.tam = de('tam', ['800x480', '1024x600', '375x667', 'livre']) || (innerWidth < 840 || innerHeight < 500 ? 'livre' : S.tam);
   S.perfil = de('perfil', ['senior', 'junior']) || S.perfil;
   S.tema = de('tema', ['escuro', 'claro']) || S.tema;
   const modo = de('modo', ['carrossel', 'roda', 'prancha']); if (modo) S.modo = S.modoPadrao = modo;
@@ -1242,6 +1252,11 @@ const txtPalavra = txt => { const f = fatorTexto(txt);
 // Cartão do carrossel: o nome encolhe para caber na largura do próprio cartão (estreito com letra grande), sem quebrar a palavra.
 const icoTxtCartao = w => {
   return `<span class="txt"><span class="cabe" style="--L:${Math.max(3, maiorPalavra(w))}">${esc(w)}</span></span>`; };
+// Tecla da roda: encolhe do mesmo jeito. Se nem com 12 px couber (roda pequena), quebra na sílaba, com hífen: "Enfer-meiro".
+const silabas = w => w.replace(/([aeiouáéíóúâêôãõ][lmnrsz]?)(?=(?:[bcdfgptv][lr]|[cln]h|[bcdfghjklmnpqrstvxz])[aeiouáéíóúâêôãõ])/gi, '$1\u00AD');
+const txtRoda = w => {
+  const L = maiorPalavra(w);
+  return `<span class="txt"><span class="cabe" style="--L:${Math.max(3, L)}">${esc(L > 8 ? silabas(w) : w)}</span></span>`; };
 
 const rapidasHtml = (scan) => `<div class="c-rapidas" data-scan="${scan}" data-nome="Frases rápidas" aria-label="Frases rápidas">${RAPIDAS.map(r =>
   btn('rapida', r.id, icoTxt(r.ico, r.label), `rap ${r.tom ? 'tom-' + r.tom : ''}`, `aria-label="${esc(r.fala)}"`)
@@ -1298,7 +1313,7 @@ function modoRoda() {
   const noInicio = pag === 0 && (S.rodaDoInicio || S.falada || !S.frase.length);
   return `<div class="roda-wrap">
     <div class="roda" data-n="${nGeo}" style="--n:${palavras.length}">
-      ${palavras.map((w, k) => btn('add', w, txtPalavra(w), 'roda-tecla', `style="--i:${k}" data-nome="${esc(w)}"`)).join('')}
+      ${palavras.map((w, k) => btn('add', w, txtRoda(w), 'roda-tecla', `style="--i:${k}" data-nome="${esc(w)}"`)).join('')}
       ${btn('rodaInicio', null, `${bi('voltar')}<span>Palavras iniciais</span>`, 'roda-centro', `data-nome="Palavras iniciais"${noInicio ? ' aria-disabled="true"' : ''}`)}
     </div>
     <div class="roda-sat">

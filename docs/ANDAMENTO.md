@@ -29,7 +29,7 @@ O que já foi feito, por quê, e o que ainda falta. Cada etapa tem um resumo em 
 
 **[Protótipo da interface](../interface/)**
 
-- Hoje: versão 0.13.0.
+- Hoje: versão 0.13.1.
 - Falta: decidir os [pontos em aberto](#decisões-em-aberto).
 
 **[Light do Raspberry Pi](../historico/light-raspberry/)**
@@ -42,6 +42,14 @@ O que já foi feito, por quê, e o que ainda falta. Cada etapa tem um resumo em 
 ## Linha do tempo
 
 Da etapa mais recente para a mais antiga.
+
+### 24/12/2026: páginas do projeto consertadas
+
+**Em poucas palavras.** Várias páginas davam erro ou abriam com defeito. Agora o app com controle e as versões guardadas também abrem no navegador, o protótipo cabe na tela do celular, e as palavras da roda não aparecem mais partidas.
+
+**Detalhe técnico.** O GitHub Pages passou a publicar todas as pastas que rodam no navegador, com o script `site/montar.sh`. Endereço errado mostra uma página com os links certos. O visualizador 3D mostra uma foto quando o navegador não tem WebGL ou a biblioteca não carrega.
+
+**Ver:** [páginas no ar](../README.md#páginas-no-ar)
 
 ### 24/12/2026: visual novo do Comunica light (0.3.0)
 
