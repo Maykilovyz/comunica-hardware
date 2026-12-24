@@ -52,7 +52,7 @@ Depois abrir http://127.0.0.1:8000/. O parâmetro `?abertura=0` pula a tela de a
 
 O arquivo [`render.yaml`](../render.yaml), na raiz do repositório, publica o protótipo no [Render](https://render.com) como site estático, sem custo. Só `index.html`, `pictogramas.js`, `img/` e `docs/` vão para o ar; os testes ficam de fora.
 
-1. Abra https://render.com/deploy?repo=https://github.com/Maykilovyz/comunica e entre com a conta do GitHub.
+1. Abra https://render.com/deploy?repo=https://github.com/Maykilovyz/comunica-hardware e entre com a conta do GitHub.
 2. Confirme a criação do serviço `interface-comunica`.
 
 A cada `git push` na `main`, o Render publica a nova versão sozinho.

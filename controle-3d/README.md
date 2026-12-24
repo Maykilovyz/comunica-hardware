@@ -1,6 +1,6 @@
 # Controle ESP32-C3 em 3D
 
-**[Abrir o visualizador](https://maykilovyz.github.io/comunica/controle-3d/)**
+**[Abrir o visualizador](https://maykilovyz.github.io/comunica-hardware/controle-3d/)**
 
 Visualizador 3D interativo de um controle sem fio com ESP32-C3 SuperMini: câmera livre, vista explodida e ficha técnica de cada componente. O firmware e as ligações estão em [`../controle/`](../controle/).
 

@@ -1,41 +1,41 @@
-# Comunica
+# Comunica Hardware
 
-App de **Comunicação Alternativa e Aumentativa (CAA)** para pessoas com paralisia cerebral e outras deficiências motoras. A pessoa monta a frase por toque, joystick ou varredura, e o aparelho fala por ela.
+Desenvolvimento do hardware do **Comunica**, um app de Comunicação Alternativa e Aumentativa (CAA) para pessoas com paralisia cerebral e outras deficiências motoras. Aqui ficam o controle de joystick, o estudo do mini computador que roda o app e o software que conversa com eles.
 
-Este repositório reúne tudo o que faço em torno do Comunica: a nova interface, o controle de joystick e as versões do app que rodam com ele.
+**[Ver o controle em 3D](https://maykilovyz.github.io/comunica-hardware/controle-3d/)** · **[Abrir a interface](https://maykilovyz.github.io/comunica-hardware/)**
 
-**[Abrir a interface](https://maykilovyz.github.io/comunica/)** · **[Ver o controle em 3D](https://maykilovyz.github.io/comunica/controle-3d/)**
+![Modelo 3D do controle de joystick do Comunica](docs/controle.png)
 
-![Tela da nova interface do Comunica](docs/interface.png)
-
-## O que tem aqui
+## Hardware
 
 | Pasta | O que é | Situação |
 |---|---|---|
-| [`interface/`](interface/) | Protótipo da nova interface, com perfis Sênior e Júnior | em desenvolvimento |
-| [`controle/`](controle/) | Joystick USB com ESP32-C3: firmware, ligações e testes | funcionando pelo cabo |
+| [`controle/`](controle/) | Joystick USB com ESP32-C3: firmware, ligações, calibração e testes | funcionando pelo cabo |
 | [`controle-3d/`](controle-3d/) | Visualizador 3D do controle, com vista explodida e ficha das peças | pronto |
+| [`app-light/docs/`](app-light/docs/HARDWARE.md) | Estudo do mini computador: placas, componentes e simulações | em testes |
+
+## Software que roda com ele
+
+| Pasta | O que é | Situação |
+|---|---|---|
 | [`app-com-controle/`](app-com-controle/) | App completo com o joystick integrado, em servidor local | funcionando |
 | [`app-light/`](app-light/) | Versão leve do app para mini computador, com voz offline | em testes |
+| [`interface/`](interface/) | Protótipo da nova interface, com perfis Sênior e Júnior | em desenvolvimento |
 | [`historico/primeira-versao/`](historico/primeira-versao/) | A primeira versão da roda de palavras (24/09/2026) | só consulta |
 
 ## Por onde começar
 
-**Só quero ver a interface.** Abra o link acima ou, no computador:
+1. Monte o joystick e grave o firmware, seguindo [`controle/`](controle/).
+2. Ligue a placa no USB, com o joystick solto, e rode:
 
-```sh
-cd interface
-python3 -m http.server 8000
-```
+   ```sh
+   cd app-com-controle
+   python3 servidor_controle.py
+   ```
 
-**Tenho o controle montado.** Grave o firmware ([`controle/`](controle/)), ligue a placa no USB e rode:
+3. Abra http://localhost:8000 no Edge ou no Chrome.
 
-```sh
-cd app-com-controle
-python3 servidor_controle.py
-```
-
-Nos dois casos, abra http://localhost:8000. Rode um servidor por vez, porque eles usam a mesma porta.
+Sem o controle, dá para ver a interface pelo link acima ou rodando `python3 -m http.server 8000` dentro de `interface/`.
 
 ## Créditos
 
