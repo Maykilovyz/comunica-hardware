@@ -78,7 +78,7 @@ Nenhum desses números foi medido ainda: testar na placa antes de comprar vária
 ## Mais detalhes
 
 - [Hardware recomendado](docs/HARDWARE.md) · [Componentes comparados](docs/COMPONENTES-COMPARATIVO.md) · [Outras placas](docs/PLACAS-ALTERNATIVAS.md)
-- [Simulação de Raspberry Pi](docs/SIMULACAO-RASPBERRY.md) · [Joystick](docs/CONTROLE-JOYSTICK.md) · [Gemini](docs/CONFIGURAR-GEMINI.md)
+- [Simulação de Raspberry Pi](docs/SIMULACAO-RASPBERRY.md) · [Como deixar mais leve](docs/ESTUDO-LEVEZA.md) · [Joystick](docs/CONTROLE-JOYSTICK.md) · [Gemini](docs/CONFIGURAR-GEMINI.md)
 
 ## Origem
 
