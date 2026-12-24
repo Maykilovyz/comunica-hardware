@@ -37,7 +37,7 @@ curl -L https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/conte
 
 ## 4. Gerar tudo
 
-Daqui em diante, dentro da pasta `app-sf3000`:
+Daqui em diante, dentro da pasta `app-light`:
 
 ```sh
 S=~/Projetos/sf3000; PY=$S/.venv/bin/python

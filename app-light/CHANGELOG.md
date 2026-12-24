@@ -1,6 +1,11 @@
 # Changelog
 
-Mudanças do Comunica para o console SF3000. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+Mudanças do Comunica light, o do console SF3000. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+### Alterado
+- Este programa passa a ser o **Comunica light**, e a pasta muda de `app-sf3000/` para `app-light/`. O programa em si não muda. A versão light do Raspberry Pi fica guardada em `historico/light-raspberry/`.
 
 ## [0.3.0] - 2026-12-24
 

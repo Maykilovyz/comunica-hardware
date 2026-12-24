@@ -1,6 +1,6 @@
-# Comunica para o console SF3000
+# Comunica light
 
-O Comunica reescrito em C como um programa do próprio console portátil Data Frog SF3000. O console liga, abre só o Comunica, e a pessoa monta frases com o joystick e um botão. Não usa navegador nem internet.
+A versão leve e principal do Comunica: um programa reescrito em C para o console portátil Data Frog SF3000. O console liga, abre só o Comunica, e a pessoa monta frases com o joystick e um botão. Não usa navegador nem internet.
 
 ![Versão adulta, com fundo escuro e letra grande, ao lado da versão infantil, com figuras 3D e o mascote Guri](docs/imagens/capa.png)
 
@@ -88,5 +88,7 @@ O que é de terceiros segue a licença de cada um. Os avisos estão em [`dados/L
 | Letra do infantil | [Baloo 2](https://github.com/EkType/Baloo2) | OFL |
 | Voz (não está no repositório) | [Piper](https://github.com/OHF-Voice/piper1-gpl), modelo `pt_BR-faber-medium` | dados da voz em CC0 |
 | Dicionário (não está no repositório) | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | CC BY-SA 4.0 |
+
+A versão light anterior, feita para o Raspberry Pi, está guardada em [`historico/light-raspberry/`](../historico/light-raspberry/). As figuras do Guri e a fala dele na abertura vêm de lá.
 
 As notas de hardware de consoles parecidos vieram do [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) e do [X7 Game](https://github.com/MarsInsanity/X7Game). Nenhum código deles foi copiado.
