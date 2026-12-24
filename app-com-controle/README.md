@@ -1,12 +1,22 @@
 # App com controle
 
-O app Comunica com o joystick USB (ESP32-C3) integrado, rodando num servidor local.
+O app Comunica completo, no navegador do computador, controlado pelo joystick feito para o projeto. Também funciona com mouse e toque.
+
+![Roda de palavras do app: eu, você, ele, ela, nós, eles, elas, isso e aquilo em círculo, com a frase ao lado](../docs/app-com-controle.png)
+
+- **Situação:** funcionando. A navegação só com o joystick ainda está sendo aperfeiçoada.
+- **Feito com:** site em HTML, CSS e JavaScript, e um [servidor local](../docs/GLOSSARIO.md#o-app-no-computador) em Python 3, sem pacotes para instalar.
+- **Liga com:** [`controle/`](../controle/), o joystick com ESP32-C3.
+
+## Como abrir
 
 ```sh
 python3 servidor_controle.py
 ```
 
 Abra http://localhost:8000 no Edge ou no Chrome. O `iniciar-controle.sh` faz as duas coisas com um clique.
+
+## Saiba mais
 
 - Como usar, gestos e requisitos: [docs/LEIA-ME.md](docs/LEIA-ME.md)
 - Firmware e montagem do joystick: [`../controle/`](../controle/)

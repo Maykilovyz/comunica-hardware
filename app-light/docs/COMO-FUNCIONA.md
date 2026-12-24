@@ -1,5 +1,7 @@
 # Como funciona
 
+Documento técnico. As palavras desconhecidas estão no [glossário](../../docs/GLOSSARIO.md).
+
 ## A ideia
 
 O menu do SF3000 abre cada jogo com um "emulador", um arquivo `.so` no padrão aberto [libretro](https://docs.libretro.com/development/cores/developing-cores/). O Comunica é um desses arquivos: em vez de emular um videogame, ele desenha as próprias telas.

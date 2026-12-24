@@ -9,7 +9,7 @@ Mudanças do Comunica light, o do console SF3000. O formato segue o [Keep a Chan
 
 ## [0.3.0] - 2026-12-24
 
-Visual novo. Ainda não testada no aparelho.
+Visual novo, aprovado em 24/12/2026.
 
 ### Adicionado
 - **Cor por tipo de palavra**, igual nas duas versões: pessoas, ações, sentimentos, coisas, lugares e conversa.

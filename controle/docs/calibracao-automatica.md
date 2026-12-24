@@ -1,6 +1,6 @@
 # Como funciona a calibração automática do joystick
 
-> Aviso: o código abaixo é uma versão **simplificada e didática** da lógica que foi gravada na placa. Os nomes e valores (como 250 e 3 s) são exemplos. O firmware real com essa lógica ainda não está neste repositório (veja o README).
+> O código abaixo é uma versão **simplificada e didática** da lógica gravada na placa, com nomes de exemplo. O firmware real está em [`firmware/cabo/src/main.cpp`](../firmware/cabo/src/main.cpp).
 
 ## A ideia em uma frase
 O joystick tem um "meio" que não é exatamente zero. A placa descobre esse meio sozinha e o ajusta com o tempo, então o cursor não anda sozinho.

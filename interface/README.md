@@ -1,6 +1,14 @@
 # Interface Comunica
 
-Protótipo da nova interface do **Comunica**, um app de Comunicação Alternativa e Aumentativa (CAA) para pessoas com paralisia cerebral e outras deficiências motoras.
+Protótipo da nova interface do **Comunica**, um app de Comunicação Aumentativa e Alternativa (CAA) para pessoas com paralisia cerebral e outras deficiências motoras. Serve para experimentar ideias de tela antes de levá-las para o app.
+
+**[Abrir o protótipo no navegador](https://maykilovyz.github.io/comunica-hardware/)**
+
+![Protótipo com o carrossel de palavras: perfil Sênior à esquerda e Júnior à direita](../docs/interface.png)
+
+- **Situação:** em desenvolvimento, na versão 0.13.0.
+- **Feito com:** HTML, CSS e JavaScript.
+- **Relação com o Comunica light:** são programas separados. Os perfis Sênior e Júnior daqui equivalem às versões Adulto e Infantil do [light](../app-light/).
 
 O protótipo é uma página só (`index.html`), com as figuras em `img/` e os pictogramas das palavras em `pictogramas.js`. Não tem dependências nem etapa de build.
 
