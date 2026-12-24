@@ -6,7 +6,7 @@ Protótipo da nova interface do **Comunica**, um app de Comunicação Aumentativ
 
 ![Protótipo com o carrossel de palavras: perfil Sênior à esquerda e Júnior à direita](../docs/interface.png)
 
-- **Situação:** em desenvolvimento, na versão 0.13.0.
+- **Situação:** em desenvolvimento, na versão 0.13.1.
 - **Feito com:** HTML, CSS e JavaScript.
 - **Relação com o Comunica light:** são programas separados. Os perfis Sênior e Júnior daqui equivalem às versões Adulto e Infantil do [light](../app-light/).
 

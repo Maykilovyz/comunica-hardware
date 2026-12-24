@@ -43,5 +43,6 @@ Depois abra <http://localhost:8765>.
 
 - `index.html` — a página (three.js r169 via CDN, sem build)
 - `controle.glb` — o modelo 3D: 14 peças móveis com os dados da vista explodida em `extras`
+- `controle-aberto.webp` — a foto que aparece quando o navegador não consegue mostrar o 3D
 
 Modelo feito no Blender a partir do STL da montagem.

@@ -10,6 +10,10 @@ O app Comunica completo, no navegador do computador, controlado pelo joystick fe
 
 ## Como abrir
 
+**Pela internet, sem instalar nada:** [abrir o app](https://maykilovyz.github.io/comunica-hardware/app-com-controle/). Para usar o joystick, abra no Chrome ou no Edge do computador e clique em **Conectar controle (USB)**.
+
+**No computador, com o joystick conectando sozinho:**
+
 ```sh
 python3 servidor_controle.py
 ```

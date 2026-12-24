@@ -13,8 +13,21 @@ Este repositório reúne os **aparelhos** do projeto e os **programas** que roda
 | saber o que já foi feito, por quê e o que falta | [Andamento do projeto](docs/ANDAMENTO.md) |
 | entender uma palavra técnica | [Glossário](docs/GLOSSARIO.md) |
 | usar o Comunica light ou ajudar alguém a usar | [Manual de uso](app-light/docs/MANUAL.md) |
-| ver o controle por dentro, em 3D | [Visualizador 3D](https://maykilovyz.github.io/comunica-hardware/controle-3d/) |
-| experimentar a nova interface no navegador | [Protótipo da interface](https://maykilovyz.github.io/comunica-hardware/) |
+| abrir as páginas que funcionam no navegador | [Páginas no ar](#páginas-no-ar) |
+
+## Páginas no ar
+
+Funcionam no computador e no celular, sem instalar nada.
+
+| Página | O que é |
+|---|---|
+| [Protótipo da interface](https://maykilovyz.github.io/comunica-hardware/) | A nova interface, para experimentar |
+| [Controle em 3D](https://maykilovyz.github.io/comunica-hardware/controle-3d/) | As peças do joystick, por dentro |
+| [App com controle](https://maykilovyz.github.io/comunica-hardware/app-com-controle/) | O app completo. Para usar o joystick, abra no Chrome ou no Edge do computador e clique em **Conectar controle (USB)** |
+| [Light do Raspberry Pi](https://maykilovyz.github.io/comunica-hardware/historico/light-raspberry/) | Versão guardada |
+| [Primeira roda de palavras](https://maykilovyz.github.io/comunica-hardware/historico/primeira-versao/) | Versão guardada, de 24/09/2026 |
+
+O Comunica light não abre no navegador, porque é um programa do console. Veja as telas no [manual](app-light/docs/MANUAL.md).
 
 ## Os dois aparelhos
 
@@ -66,6 +79,7 @@ flowchart TB
 | [`interface/`](interface/) | Protótipo de uma nova interface para o app, com perfis Sênior e Júnior. **Em desenvolvimento** |
 | [`historico/`](historico/) | O light do Raspberry Pi e a primeira roda de palavras. **Guardado** |
 | [`docs/`](docs/) | Andamento do projeto e glossário |
+| [`site/`](site/) | O que monta as [páginas no ar](#páginas-no-ar) |
 
 ## Como acompanhar o desenvolvimento
 
