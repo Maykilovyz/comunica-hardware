@@ -4,7 +4,7 @@ Desenvolvimento do hardware do **Comunica**, um app de Comunicação Alternativa
 
 **[Ver o controle em 3D](https://maykilovyz.github.io/comunica-hardware/controle-3d/)** · **[Abrir a interface](https://maykilovyz.github.io/comunica-hardware/)**
 
-![Modelo 3D do controle de joystick do Comunica](docs/controle.png)
+[![Controle do Comunica em vista explodida: carcaça, bateria, placa de expansão, ESP32-C3 e as peças do joystick](docs/controle-aberto.png)](https://maykilovyz.github.io/comunica-hardware/controle-3d/)
 
 ## Hardware
 
