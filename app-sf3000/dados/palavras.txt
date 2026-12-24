@@ -1,0 +1,263 @@
+# Vocabulário do Comunica para o SF3000. Pode editar com qualquer editor de texto (UTF-8).
+# Linha comum:   Palavra | figura | forma feminina        (figura e feminina são opcionais)
+# [categoria] Nome | figura      palavras de uma categoria
+# [depois] palavra               o que o app sugere depois dessa palavra ("inicio" = começo, "*" = qualquer outra)
+# [frases]                       Nome no botão | figura | o que é falado | falado no feminino
+# Na Roda, as 4 primeiras ficam em cima, direita, baixo e esquerda; as 4 seguintes, nas diagonais.
+# Palavra nova só tem voz natural depois de rodar ferramentas/gerar_vozes.py no computador.
+
+[categoria] Básico | balao
+Eu | eu
+Quero | quero
+Preciso | preciso
+Estou | estou
+Você | voce
+Gosto | gosto
+Não | nao
+Sim | sim
+Por favor | porfavor
+Obrigado | coracao | Obrigada
+Pare | pare
+Mais | mais-p
+
+[categoria] Cuidados | agua
+Água | agua
+Comer | comer
+Banheiro | banheiro
+Ajuda | ajuda
+Descansar | descansar
+Dormir | dormir
+Remédio | remedio
+Mudar de posição | posicao
+
+[categoria] Sentimentos | feliz
+Bem | bem
+Feliz | feliz
+Triste | triste
+Cansado | cansado | Cansada
+Com dor | dor
+Com fome | fome
+Com sede | sede
+Com medo | medo
+Com frio | frio
+Com calor | calor
+Bravo | bravo | Brava
+
+[categoria] Pessoas | pessoas
+Mãe | mae
+Pai | pai
+Amigo | amigo
+Professor | professor
+Médico | medico
+Enfermeiro | enfermeiro
+Família | pessoas
+
+[categoria] Corpo | cabeca
+Cabeça | cabeca
+Barriga | barriga
+Costas | costas
+Perna | perna
+Braço | braco
+Dente | dente
+Garganta | garganta
+Peito | peito
+
+[categoria] Comida | comida
+Pão | pao
+Fruta | fruta
+Suco | suco
+Leite | leite
+Maçã | maca
+Banana | banana
+Café | cafe
+Arroz | arroz
+
+[categoria] Lugares | casa
+Casa | casa
+Escola | escola
+Quarto | quarto
+Hospital | hospital
+Parque | parque
+Sair | sair
+
+[categoria] Atividades | brincar
+Brincar | brincar
+Assistir | assistir
+Ouvir música | musica
+Passear | passear
+Desenhar | desenhar
+Dormir | dormir
+
+[categoria] Perguntas | pergunta
+O quê? | pergunta
+Quem? | quem
+Onde? | onde
+Quando? | quando
+Por quê? | sei
+Posso? | pode
+
+[categoria] Tempo | quando
+Agora | agora
+Depois | depois
+Hoje | hoje
+Amanhã | amanha
+Mais | mais-p
+Acabou | acabou
+
+[depois] inicio
+Eu | eu
+Quero | quero
+Preciso | preciso
+Estou | estou
+Você | voce
+Não | nao
+Sim | sim
+Pare | pare
+
+[depois] eu
+Quero | quero
+Preciso | preciso
+Estou | estou
+Não | nao
+Gosto | gosto
+Vou | vou
+
+[depois] você
+Quer | quero
+Pode | pode
+Está | estou
+Vai | vou
+Gosta | gosto
+
+[depois] quero
+Água | agua
+Comer | comer
+Banheiro | banheiro
+Descansar | descansar
+Dormir | dormir
+Sair | sair
+Brincar | brincar
+Ouvir música | musica
+Assistir | assistir
+Passear | passear
+Desenhar | desenhar
+
+[depois] quer
+Água | agua
+Comer | comer
+Brincar | brincar
+Passear | passear
+Sair | sair
+
+[depois] preciso
+Ajuda | ajuda
+Banheiro | banheiro
+Água | agua
+Remédio | remedio
+Descansar | descansar
+Mudar de posição | posicao
+
+[depois] estou
+Bem | bem
+Com dor | dor
+Com fome | fome
+Cansado | cansado | Cansada
+Com sede | sede
+Feliz | feliz
+Triste | triste
+Com medo | medo
+Com frio | frio
+Com calor | calor
+
+[depois] está
+Bem | bem
+Feliz | feliz
+Triste | triste
+Cansado | cansado | Cansada
+
+[depois] com dor
+Na cabeça | cabeca
+Na barriga | barriga
+Nas costas | costas
+Na garganta | garganta
+Na perna | perna
+No braço | braco
+No dente | dente
+No peito | peito
+
+[depois] comer
+Pão | pao
+Fruta | fruta
+Maçã | maca
+Banana | banana
+Arroz | arroz
+
+[depois] gosto
+Brincar | brincar
+Passear | passear
+Ouvir música | musica
+Assistir | assistir
+Desenhar | desenhar
+
+[depois] gosta
+Brincar | brincar
+Passear | passear
+Ouvir música | musica
+Assistir | assistir
+
+[depois] vou
+Para casa | casa
+Sair | sair
+Dormir | dormir
+Passear | passear
+
+[depois] vai
+Sair | sair
+Voltar | voltar-p
+Dormir | dormir
+Passear | passear
+
+[depois] não
+Quero | quero
+Estou | estou
+Gosto | gosto
+Entendi | entendi
+Sei | sei
+Preciso | preciso
+
+[depois] pode
+Me ajudar | ajuda
+Repetir | repetir
+Esperar | esperar
+Vir aqui | vir
+
+[depois] *
+Por favor | porfavor
+Agora | agora
+Depois | depois
+Obrigado | coracao | Obrigada
+
+[frases]
+Sim | sim | Sim
+Não | nao | Não
+Ajuda | ajuda | Preciso de ajuda
+Dor | dor | Estou com dor
+Água | agua | Quero água
+Banheiro | banheiro | Preciso ir ao banheiro
+Fome | fome | Estou com fome
+Pare | pare | Pare, por favor
+Remédio | remedio | Preciso do remédio
+Posição | posicao | Quero mudar de posição
+Cansado | cansado | Estou cansado | Estou cansada
+Estou bem | bem | Estou bem
+Obrigado | coracao | Obrigado | Obrigada
+Mãe | mae | Quero a minha mãe
+Casa | casa | Quero ir para casa
+Música | musica | Quero ouvir música
+
+[desafios]
+Você está com sede. O que você quer dizer? | agua | Eu, Quero, Água
+Você está com fome. O que você quer dizer? | comida | Eu, Quero, Comer
+Você precisa ir ao banheiro. | banheiro | Eu, Preciso, Banheiro
+Você quer se divertir um pouco. | brincar | Eu, Quero, Brincar
+Você está triste e quer contar. | triste | Eu, Estou, Triste
