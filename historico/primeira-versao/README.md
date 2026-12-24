@@ -1,0 +1,20 @@
+# Comunica: primeira versão da roda de palavras
+
+Cópia do Comunica (JOGO-COMUNICA) no ponto em que a roda de palavras
+(teclado circular) apareceu pela primeira vez: commit `af60372`, de 24/09/2026,
+"Adicionado teclado circular", por Tayssa Beatriz. O commit seguinte, `e1406d4`,
+só renomeou `app.html` para `index.html`. O histórico até aqui foi mantido.
+
+Repositório original: https://github.com/claradeaquinno/JOGO-COMUNICA
+
+Versão atual, com controle de joystick USB:
+https://github.com/Maykilovyz/servidor-local-controle-comunica
+
+## Como abrir
+
+```bash
+python3 -m http.server 8001
+```
+
+Abra http://localhost:8001, clique em "COMEÇAR A COMUNICAR" e depois em
+"Teclado circular". Esta versão funciona por toque ou mouse, sem joystick.
