@@ -21,6 +21,8 @@ As palavras técnicas do projeto em linguagem simples. O trecho **Aqui** diz ond
 | **Acionador** | Botão grande ou sensor adaptado, usado junto com a varredura.<br>**Aqui:** protótipo da interface |
 | **Adulto e Infantil** | As duas versões do Comunica light.<br>**Aqui:** no app e no protótipo, chamam-se **Sênior** e **Júnior** |
 | **Contraste (7:1, 4,5:1)** | O quanto a letra se destaca do fundo. Quanto maior o número, mais fácil de ler.<br>**Aqui:** conferido nos testes |
+| **Gesto** | Um empurrão no joystick ou um toque para confirmar.<br>**Aqui:** a medida de esforço do Comunica light |
+| **Memória motora** | O corpo decora um movimento repetido, sem precisar pensar.<br>**Aqui:** por isso as palavras não mudam de lugar |
 | **Alvo de toque** | O tamanho da área que aceita o toque.<br>**Aqui:** 44 px ou mais no protótipo |
 
 ## O console e o Comunica light
@@ -45,7 +47,8 @@ As palavras técnicas do projeto em linguagem simples. O trecho **Aqui** diz ond
 | Termo | O que quer dizer |
 |---|---|
 | **Síntese de voz (TTS)** | Transformar texto em fala.<br>**Aqui:** como as falas foram feitas |
-| **Piper** | Programa livre de síntese de voz que funciona sem internet.<br>**Aqui:** gerou as 16.619 falas do light |
+| **Piper** | Programa livre de síntese de voz que funciona sem internet.<br>**Aqui:** gerou as 19.688 falas do light |
+| **Decibel (dB)** | Medida de volume. Três a mais já se percebe; dez a mais parece o dobro.<br>**Aqui:** usada para igualar as falas |
 | **Vocoder** | Ferramenta que muda o tom e o timbre de uma voz.<br>**Aqui:** o WORLD transformou a voz adulta em voz de criança |
 | **Reconhecedor de fala** | O contrário da síntese: ouve e escreve.<br>**Aqui:** conferiu se as falas gravadas dão para entender |
 

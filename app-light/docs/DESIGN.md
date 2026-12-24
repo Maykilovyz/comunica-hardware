@@ -28,6 +28,18 @@ A cor do cartão diz que tipo de palavra ele tem, como nas pranchas de comunica�
 
 O cartão escolhido inverte as cores inteiro e ganha um anel. Como muda o claro e o escuro, e não só a cor, também funciona para quem não distingue cores.
 
+### Fala na hora
+
+Cartão com uma **pontinha de balão** embaixo fala assim que é confirmado. Sem a pontinha, a palavra vai para a frase.
+
+### Lugar fixo
+
+As palavras não trocam de lugar com o uso. Quem repete o mesmo movimento todo dia decora o caminho, e mudar a ordem obrigaria a procurar de novo. Só a página de frases rápidas muda, e quem já está nela não troca de posição.
+
+### Nada pisca
+
+Nem a campainha pisca a tela: luz piscando pode causar crise em quem tem epilepsia.
+
 ### Letra e símbolo
 
 - **Um tamanho por grupo:** o programa acha a maior letra que serve para todos os cartões da tela. Nenhum fica maior que o vizinho.
@@ -67,9 +79,10 @@ Também é testado:
 - todo botão tem voz para "Ler ao passar";
 - nenhum texto é cortado;
 - dá para montar e falar uma frase, e trocar de versão, com um botão só;
-- segurar não repete, e um tremor no botão não escolhe duas vezes.
+- segurar não repete, e um tremor no botão ou no joystick não escolhe duas vezes;
+- toda palavra de toda lista cabe no cartão com letra de 24 pontos ou mais, com e sem figura.
 
 ## Mudar cores ou símbolos
 
-- **Cores:** `src/temas.h`. Rode os testes depois: eles avisam se o contraste ficou baixo.
+- **Cores:** `src/temas.c`. Rode os testes depois: eles avisam se o contraste ficou baixo.
 - **Símbolos:** acrescente ou troque a linha em `ferramentas/simbolos.txt` e siga [Mudar os símbolos](PREPARAR-O-COMPUTADOR.md#mudar-os-símbolos).

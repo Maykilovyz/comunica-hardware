@@ -17,6 +17,28 @@ Na primeira vez ele pergunta **"Quem vai usar?"**. Aponte para **Adulto** ou **I
 
 Pode soltar o joystick depois de apontar: a escolha não se perde.
 
+## Responder na hora
+
+**Sim, Não, Pare, Oi, Obrigado** e outras palavras curtas são faladas assim que a pessoa confirma. Elas têm uma **pontinha de balão** embaixo do cartão.
+
+Na Roda, **Sim** fica em cima e **Não** fica embaixo, sempre.
+
+## Frases rápidas
+
+Confirme o **Mais**, no centro da Roda. A segunda página tem frases inteiras, como "Preciso de ajuda" e "Espere, por favor".
+
+![Segunda página da Roda, com oito frases curtas em volta do botão Mais](imagens/adulto-rapidas.png)
+
+Essa página **aprende**: quando a pessoa fala a mesma frase algumas vezes, ela aparece ali e fica a três gestos. As palavras das outras páginas nunca mudam de lugar, para a mão decorar o caminho.
+
+Para a página parar de mudar: **Menu → Ajustes → Tela → Frases rápidas → Fixas**.
+
+## Chamar alguém
+
+O **sininho** fica no canto de cima, à esquerda (no infantil, é o Guri com um sininho). Na Roda, aponte duas vezes para cima, com calma, e confirme.
+
+Ele toca uma campainha e diz "Por favor, venha aqui", de novo e de novo, até alguém confirmar. Depois de 3 minutos, para sozinho.
+
 ## Montar e falar uma frase
 
 ![Roda de palavras do adulto, com a frase "Eu quero" em cima e o botão Falar em azul](imagens/adulto-roda.png)
@@ -25,7 +47,7 @@ Pode soltar o joystick depois de apontar: a escolha não se perde.
 2. Repita até a frase ficar pronta.
 3. Vá até **Falar**, o botão azul no canto de cima. Na Roda, aponte duas vezes para a direita.
 
-A frase é falada e aparece bem grande na tela. Confirmar fecha a tela e cala a voz. Para repetir, é só ir em **Falar** de novo.
+A frase é falada e aparece bem grande na tela. **Empurrar o joystick fala de novo.** Confirmar fecha a tela e cala a voz. Depois de fechar, **Falar** também repete.
 
 **Não achou a palavra?** Escolha **Mais**. Primeiro aparecem mais sugestões, depois as categorias, como Pessoas, Sentimentos e Comida.
 
@@ -34,7 +56,7 @@ A frase é falada e aparece bem grande na tela. Confirmar fecha a tela e cala a 
 | Botão | Para que serve |
 |---|---|
 | **Apagar** | Tira a última palavra |
-| **Frases** | Frases prontas para falar com um toque. Na aba **Guardadas** ficam as frases que a pessoa guardou |
+| **Frases** | 33 frases prontas, em três páginas. Algumas explicam como conversar com a pessoa, como "Eu entendo tudo o que você fala. Só preciso de tempo para responder." Na aba **Guardadas** ficam as frases que a pessoa guardou |
 | **Menu** | Escrever, Desafio (ou Meu Guri), Limpar a frase, Ajustes, Ajuda e Trocar versão |
 
 **Guardar uma frase:** monte a frase, vá em **Frases → Guardadas → Guardar a atual**.
@@ -60,6 +82,7 @@ Cada versão tem os próprios ajustes. Eles ficam em **Menu → Ajustes**, em tr
 | Tela | Cores | Fundo claro ou escuro, o que cansar menos |
 | Tela | Escolher palavras | Roda de 8, Roda de 4, Prancha ou Carrossel |
 | Tela | Figuras nas palavras | Para quem ainda não lê, ou lê com dificuldade |
+| Tela | Frases rápidas | "Aprendem" traz as frases mais usadas para a segunda página. "Fixas" deixa sempre as mesmas |
 | Voz | Falar cada palavra | Desligue para ouvir só a frase pronta |
 | Voz | Ler ao passar | Fala o nome de cada botão. Ajuda quem enxerga pouco |
 | Voz | Completar a frase | Troca "eu quero banheiro" por "Eu quero ir ao banheiro." |
@@ -80,6 +103,12 @@ Cada versão tem os próprios ajustes. Eles ficam em **Menu → Ajustes**, em tr
 ### Varredura: usar com um botão só
 
 O Comunica passa sozinho pelos grupos de botões. A pessoa confirma quando chegar no grupo certo e confirma de novo na palavra. As velocidades vão de 3,5 segundos (Muito lenta) a 0,9 segundo (Rápida) por passo.
+
+## O que o aparelho lembra
+
+Para montar a página de frases rápidas, o Comunica anota no cartão, em `comunica/uso.txt` (ou `uso-infantil.txt`), as últimas 60 frases faladas e quantas vezes cada uma foi dita. Nada sai do aparelho: ele não tem internet.
+
+Para esquecer tudo, apague esse arquivo no computador.
 
 ## Se algo der errado
 
