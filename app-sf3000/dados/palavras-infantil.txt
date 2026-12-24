@@ -1,0 +1,242 @@
+# Vocabulário da VERSÃO INFANTIL do Comunica para o SF3000. As regras são as mesmas de palavras.txt:
+#   Palavra | figura | forma feminina        [categoria], [depois], [frases] e [desafios]
+# Na Roda de 4, cada tela mostra 4 palavras, nesta ordem: em cima, direita, baixo e esquerda.
+
+[categoria] Conversa | balao
+Oi | oi
+Tchau | tchau
+Sim | sim
+Não | nao
+Por favor | porfavor
+Obrigado | coracao | Obrigada
+Desculpa | desculpa
+Pare | pare
+Mais | mais-p
+
+[categoria] Pessoas | pessoas
+Eu | eu
+Você | voce
+Mamãe | mae
+Papai | pai
+Vovó | vovo-ela
+Vovô | vovo-ele
+Amigo | amigo
+Professora | professor
+
+[categoria] Sentimentos | feliz
+Feliz | feliz
+Triste | triste
+Com medo | medo
+Bravo | bravo | Brava
+Com dodói | dor
+Com fome | fome
+Com sede | sede
+Com sono | sono
+Cansado | cansado | Cansada
+Bem | bem
+
+[categoria] Comidas | comida
+Água | agua
+Suco | suco
+Leite | leite
+Fruta | fruta
+Pão | pao
+Banana | banana
+Maçã | maca
+Comida | comida
+
+[categoria] Cuidados | colo
+Banheiro | banheiro
+Ajuda | ajuda
+Colo | colo
+Abraço | abraco
+Dormir | dormir
+Remédio | remedio
+Descansar | descansar
+Tomar banho | banho
+
+[categoria] Brincadeiras | brincar
+Brincar | brincar
+Desenhar | desenhar
+Ouvir música | musica
+Assistir | assistir
+Passear | passear
+Jogar | jogar
+Ler um livro | livros
+
+[categoria] Lugares | casa
+Casa | casa
+Escola | escola
+Parque | parque
+Quarto | quarto
+Hospital | hospital
+Sair | sair
+
+[categoria] Meu corpo | cabeca
+Barriga | barriga
+Cabeça | cabeca
+Dente | dente
+Garganta | garganta
+Perna | perna
+Braço | braco
+Ouvido | ouvido
+Pé | pe
+
+[depois] inicio
+Eu | eu
+Quero | quero
+Sim | sim
+Não | nao
+Preciso | preciso
+Estou | estou
+Você | voce
+Oi | oi
+
+[depois] eu
+Quero | quero
+Estou | estou
+Preciso | preciso
+Gosto | gosto
+Vou | vou
+Não | nao
+
+[depois] quero
+Brincar | brincar
+Água | agua
+Comida | comida
+Banheiro | banheiro
+Colo | colo
+Dormir | dormir
+Mamãe | mae
+Desenhar | desenhar
+Assistir | assistir
+Passear | passear
+Ouvir música | musica
+Abraço | abraco
+
+[depois] preciso
+Ajuda | ajuda
+Banheiro | banheiro
+Colo | colo
+Água | agua
+Dormir | dormir
+Remédio | remedio
+
+[depois] estou
+Feliz | feliz
+Com dodói | dor
+Com fome | fome
+Triste | triste
+Com sono | sono
+Com sede | sede
+Com medo | medo
+Bravo | bravo | Brava
+
+[depois] com dodói
+Na barriga | barriga
+Na cabeça | cabeca
+No dente | dente
+Na garganta | garganta
+Na perna | perna
+No braço | braco
+No ouvido | ouvido
+No pé | pe
+
+[depois] gosto
+Brincar | brincar
+Desenhar | desenhar
+De você | voce
+Passear | passear
+Ouvir música | musica
+Assistir | assistir
+
+[depois] vou
+Para casa | casa
+Escola | escola
+Brincar | brincar
+Dormir | dormir
+Parque | parque
+Passear | passear
+
+[depois] não
+Quero | quero
+Gosto | gosto
+Estou | estou
+Entendi | entendi
+Preciso | preciso
+Sei | sei
+
+[depois] você
+Quer | quero
+Pode | pode
+Está | estou
+Gosta | gosto
+
+[depois] quer
+Brincar | brincar
+Desenhar | desenhar
+Água | agua
+Passear | passear
+
+[depois] pode
+Me ajudar | ajuda
+Brincar comigo | brincar
+Ler para mim | livros
+Esperar | esperar
+
+[depois] está
+Feliz | feliz
+Triste | triste
+Bem | bem
+Bravo | bravo | Brava
+
+[depois] gosta
+Brincar | brincar
+Desenhar | desenhar
+Passear | passear
+Ouvir música | musica
+
+[depois] oi
+Mamãe | mae
+Papai | pai
+Amigo | amigo
+Professora | professor
+
+[depois] brincar
+De bola | bola
+Lá fora | parque
+Com a mamãe | mae
+Com o papai | pai
+
+[depois] *
+Por favor | porfavor
+Agora | agora
+Obrigado | coracao | Obrigada
+
+[frases]
+Sim | sim | Sim
+Não | nao | Não
+Ajuda | ajuda | Me ajuda, por favor
+Dodói | dor | Estou com dodói
+Água | agua | Quero água
+Banheiro | banheiro | Quero ir ao banheiro
+Fome | fome | Estou com fome
+Pare | pare | Pare, eu não gosto
+Colo | colo | Quero colo
+Brincar | brincar | Vamos brincar?
+Mamãe | mae | Quero a mamãe
+Papai | pai | Quero o papai
+Sono | sono | Estou com sono
+Casa | casa | Quero ir para casa
+Oi! | oi | Oi, tudo bem?
+Te amo | gosto | Eu te amo
+
+[desafios]
+Você está com sede. O que você quer dizer? | agua | Eu, Quero, Água
+Você está com fome. O que você quer dizer? | comida | Eu, Quero, Comida
+Você precisa ir ao banheiro. | banheiro | Eu, Preciso, Banheiro
+Você quer se divertir. | brincar | Eu, Quero, Brincar
+Você ganhou um presente e ficou contente! | feliz | Eu, Estou, Feliz
+Você gosta muito de desenhar. | desenhar | Eu, Gosto, Desenhar
+Você não quer dormir agora. | dormir | Não, Quero, Dormir
+A mamãe chegou! Diga oi. | mae | Oi, Mamãe

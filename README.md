@@ -20,6 +20,7 @@ Desenvolvimento do hardware do **Comunica**, um app de Comunicação Alternativa
 |---|---|---|
 | [`app-com-controle/`](app-com-controle/) | App completo com o joystick integrado, em servidor local | funcionando |
 | [`app-light/`](app-light/) | Versão leve do app para mini computador, com voz offline | em testes |
+| [`app-sf3000/`](app-sf3000/) | O Comunica como programa do console portátil SF3000, com versão adulta e infantil | funcionando no console |
 | [`interface/`](interface/) | Protótipo da nova interface, com perfis Sênior e Júnior | em desenvolvimento |
 | [`historico/primeira-versao/`](historico/primeira-versao/) | A primeira versão da roda de palavras (24/09/2026) | só consulta |
 
@@ -35,6 +36,8 @@ Desenvolvimento do hardware do **Comunica**, um app de Comunicação Alternativa
 
 3. Abra http://localhost:8000 no Edge ou no Chrome.
 
+**No console SF3000**, o Comunica roda sozinho, sem computador. Veja o [manual de uso](app-sf3000/docs/MANUAL.md) e [como instalar](app-sf3000/README.md#instalar-no-cartão).
+
 Sem o controle, dá para ver a interface pelo link acima ou rodando `python3 -m http.server 8000` dentro de `interface/`.
 
 ## Créditos
@@ -45,9 +48,10 @@ A nova interface, o controle e o visualizador 3D são de [Mayke Wendrell](https:
 
 ## Direitos de uso
 
-**Este projeto é público para consulta, mas não é de código aberto.** O que é meu aqui (`controle/`, `controle-3d/`, o código de `interface/` e as adaptações que fiz nas outras pastas) tem [todos os direitos reservados](LICENSE). Para copiar, fabricar ou usar em outro projeto, [fale comigo](https://github.com/Maykilovyz) antes.
+**Este projeto é público para consulta, mas não é de código aberto.** O que é meu aqui (`controle/`, `controle-3d/`, o código de `interface/` e de `app-sf3000/` e as adaptações que fiz nas outras pastas) tem [todos os direitos reservados](LICENSE). Para copiar, fabricar ou usar em outro projeto, [fale comigo](https://github.com/Maykilovyz) antes.
 
 **O que é de outras pessoas continua sendo delas:**
 
 - O app original em `app-com-controle/`, `app-light/` e `historico/`, e as figuras e a identidade visual do Comunica (inclusive em `interface/img/`), são da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA). Para reutilizar, fale com ela.
+- Em `app-sf3000/`, os símbolos são do Google e da Microsoft, e as letras têm licença própria. A lista está no [README da pasta](app-sf3000/README.md#direitos-de-uso).
 - O MediaPipe, em `app-com-controle/mediapipe/`, é do Google e segue a licença própria dele.

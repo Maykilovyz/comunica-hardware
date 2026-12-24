@@ -1,0 +1,134 @@
+# Um símbolo para cada ideia, nas duas versões. Tabela única: é ela que mantém tudo no mesmo padrão.
+#   nome | tipo | símbolo do adulto (Material Symbols Rounded) | figura do infantil (Fluent Emoji 3D; "A + B" junta duas)
+# O tipo dá a cor do cartão, igual nas duas versões, como nas pranchas de comunicação alternativa:
+#   pessoa = amarelo, acao = verde, sentimento = azul, coisa = laranja, lugar = roxo, conversa = rosa, neutro = cinza
+# Depois de mudar: baixar_simbolos.py e gerar_recursos.py (veja o README). "@nome" usa um desenho de dados/desenhos/.
+
+eu | pessoa | person | Child
+voce | pessoa | 3p | Index pointing at the viewer
+mae | pessoa | woman | Woman
+pai | pessoa | man | Man
+vovo-ela | pessoa | elderly_woman | Old woman
+vovo-ele | pessoa | elderly | Old man
+amigo | pessoa | group | Boy + Girl
+professor | pessoa | school | Woman teacher
+medico | pessoa | stethoscope | Health worker
+enfermeiro | pessoa | medical_services | Syringe
+pessoas | pessoa | family_restroom | Woman + Man
+quem | pessoa | person_search | Bust in silhouette
+
+quero | acao | person_raised_hand | Palms up together
+preciso | acao | error | Person raising hand
+gosto | acao | favorite | Smiling face with hearts
+estou | acao | accessibility_new | Slightly smiling face
+vou | acao | directions_walk | Person walking
+pode | acao | handshake | Handshake
+comer | acao | restaurant | Fork and knife with plate
+dormir | acao | bed | Person in bed
+descansar | acao | chair | Couch and lamp
+brincar | acao | toys | Teddy bear
+bola | acao | sports_soccer | Soccer ball
+jogar | acao | sports_esports | Video game
+assistir | acao | tv | Television
+musica | acao | music_note | Musical notes
+passear | acao | directions_car | Automobile
+desenhar | acao | palette | Crayon
+livros | acao | menu_book | Open book
+banho | acao | shower | Person taking bath
+sair | acao | door_open | Door
+esperar | acao | hourglass_top | Hourglass not done
+repetir | acao | replay | Repeat button
+voltar-p | acao | undo | Left arrow curving right
+vir | acao | my_location | Backhand index pointing down
+posicao | acao | airline_seat_recline_extra | Seat
+colo | acao | escalator_warning | Person feeding baby
+abraco | acao | diversity_1 | Hugging face
+
+feliz | sentimento | sentiment_very_satisfied | Grinning face with smiling eyes
+bem | sentimento | thumb_up | Thumbs up
+triste | sentimento | sentiment_sad | Crying face
+bravo | sentimento | sentiment_extremely_dissatisfied | Pouting face
+medo | sentimento | sentiment_worried | Fearful face
+dor | sentimento | healing | Adhesive bandage
+fome | sentimento | lunch_dining | Face savoring food
+sede | sentimento | water_bottle | Cup with straw
+sono | sentimento | bedtime | Sleeping face
+cansado | sentimento | battery_low | Yawning face
+frio | sentimento | ac_unit | Cold face
+calor | sentimento | sunny | Hot face
+
+agua | coisa | water_drop | Droplet
+comida | coisa | restaurant | Fork and knife with plate
+pao | coisa | bakery_dining | Bread
+fruta | coisa | @uva | Grapes
+maca | coisa | nutrition | Red apple
+banana | coisa | @banana | Banana
+suco | coisa | local_drink | Beverage box
+leite | coisa | glass_cup | Glass of milk
+cafe | coisa | local_cafe | Hot beverage
+arroz | coisa | rice_bowl | Cooked rice
+remedio | coisa | pill | Pill
+cabeca | coisa | neurology | Brain
+barriga | coisa | gastroenterology | Nauseated face
+costas | coisa | rib_cage | Bone
+perna | coisa | tibia_alt | Leg
+braco | coisa | humerus | Flexed biceps
+dente | coisa | dentistry | Tooth
+garganta | coisa | ent | Tongue
+peito | coisa | pulmonology | Lungs
+ouvido | coisa | hearing | Ear
+pe | coisa | podiatry | Foot
+
+casa | lugar | home | House
+escola | lugar | school | School
+quarto | lugar | bedroom_child | Bed
+hospital | lugar | local_hospital | Hospital
+parque | lugar | park | Playground slide
+banheiro | lugar | wc | Toilet
+onde | lugar | location_on | Round pushpin
+
+sim | conversa | check_circle | Check mark button
+nao | conversa | cancel | Cross mark
+ajuda | conversa | support | Ring buoy
+pare | conversa | front_hand | Raised hand
+balao | conversa | sms | Speaking head
+oi | conversa | mood | Beaming face with smiling eyes
+tchau | conversa | waving_hand | Waving hand
+porfavor | conversa | folded_hands | Folded hands
+coracao | conversa | volunteer_activism | Red heart
+desculpa | conversa | sentiment_dissatisfied | Pleading face
+entendi | conversa | lightbulb | Light bulb
+sei | conversa | psychology_alt | Thinking face
+pergunta | conversa | help | Red question mark
+
+mais-p | neutro | add_circle | Plus
+agora | neutro | bolt | High voltage
+depois | neutro | update | Alarm clock
+hoje | neutro | today | Sun
+amanha | neutro | wb_twilight | Sunrise over mountains
+quando | neutro | calendar_month | Calendar
+acabou | neutro | done_all | Chequered flag
+letras | neutro | abc | Input latin letters
+minhas | neutro | star | Star
+
+# Botões do programa: sempre estes símbolos, nas duas versões.
+i-falar | - | volume_up
+i-apagar | - | backspace
+i-frases | - | chat
+i-menu | - | menu
+i-voltar | - | arrow_back
+i-mais | - | add
+i-escrever | - | keyboard
+i-guardar | - | star
+i-limpar | - | delete
+i-ajustes | - | settings
+i-ajuda | - | help
+i-trocar | - | swap_horiz
+i-desafio | - | trophy
+i-ok | - | check
+i-tela | - | display_settings
+i-joystick | - | joystick
+i-botao | - | touch_app
+i-proximo | - | arrow_forward
+i-guri | - | pets
+i-espaco | - | space_bar
