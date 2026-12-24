@@ -16,6 +16,6 @@ Abra http://localhost:8000 no Edge ou no Chrome. O `iniciar-controle.sh` faz as 
 
 Baseado no commit `09e7ee4` (28/10/2026) do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA), "Adiciona controle por joystick USB com roda de palavras estilo roda de armas", com as melhorias feitas depois: gesto cima-baixo-cima-baixo para abrir o menu de ações, roda de palavras maior, firmware com autocentro e desligamento.
 
-## Licença
+## Direitos de uso
 
-O app original é da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA) e não está sob a licença MIT deste repositório. Veja a seção [Licença](../README.md#licença) do README principal.
+O app original é da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA). As minhas adaptações têm todos os direitos reservados. Veja [Direitos de uso](../README.md#direitos-de-uso) no README principal.

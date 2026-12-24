@@ -84,6 +84,6 @@ Nenhum desses números foi medido ainda: testar na placa antes de comprar vária
 
 Cópia adaptada do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA), de claradeaquinno, Felipe Braga e Tayssa Beatriz.
 
-## Licença
+## Direitos de uso
 
-O app original é da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA) e não está sob a licença MIT deste repositório. Veja a seção [Licença](../README.md#licença) do README principal.
+O app original é da equipe do [JOGO-COMUNICA](https://github.com/claradeaquinno/JOGO-COMUNICA). As minhas adaptações têm todos os direitos reservados. Veja [Direitos de uso](../README.md#direitos-de-uso) no README principal.
