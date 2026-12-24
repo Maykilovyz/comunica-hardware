@@ -41,6 +41,12 @@ Um console portátil SF3000 que liga direto no Comunica. Não precisa de computa
 - **Feito com:** um programa em C, no padrão libretro, e vozes gravadas antes.
 - **Pasta:** [`app-light/`](app-light/)
 
+A versão 0.4.0 no console, em 24/12/2026:
+
+| Ao ligar | Meu Guri, na última fase |
+|---|---|
+| ![Console SF3000 sobre o teclado de um notebook, com a abertura do Comunica: o logo e o mascote Guri de coroa e capa](app-light/docs/imagens/console-abertura.jpg) | ![Console SF3000 com a tela Meu Guri: Guri Supremo, fase 10 de 10, 21 frases e 50 desafios](app-light/docs/imagens/console-meu-guri.jpg) |
+
 ### 2. Controle de joystick
 
 Um joystick montado para o projeto, que controla o app Comunica em um computador. Só precisa de internet para as sugestões do Gemini e o rastreamento ocular.

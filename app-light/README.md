@@ -19,6 +19,14 @@ A versão leve e principal do Comunica: um programa reescrito em C para o consol
 | ver o que mudou em cada versão | [CHANGELOG](CHANGELOG.md) |
 | entender uma palavra técnica | [Glossário](../docs/GLOSSARIO.md) |
 
+## Funcionando no console
+
+Fotos da versão infantil 0.4.0 no SF3000, em 24/12/2026.
+
+| Ao ligar | Meu Guri, na última fase |
+|---|---|
+| ![Console SF3000 sobre o teclado de um notebook, com a abertura do Comunica: o logo e o mascote Guri de coroa e capa](docs/imagens/console-abertura.jpg) | ![Console SF3000 com a tela Meu Guri: Guri Supremo, fase 10 de 10, 21 frases e 50 desafios](docs/imagens/console-meu-guri.jpg) |
+
 ## O que tem
 
 - **Duas versões, adulta e infantil**, com palavras, voz, visual e ajustes próprios. A troca fica em **Menu → Trocar versão**, e nada de uma aparece na outra.
