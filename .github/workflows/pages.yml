@@ -11,7 +11,8 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Espera a publicação em andamento terminar. Cancelar no meio deixava registros com erro no GitHub.
+  cancel-in-progress: false
 jobs:
   publicar:
     runs-on: ubuntu-latest
