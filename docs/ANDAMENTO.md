@@ -49,6 +49,12 @@ Da etapa mais recente para a mais antiga.
 
 **Detalhe técnico.** As ideias foram simuladas com 30 dias de uso antes de entrar no programa, e 97 falas foram conferidas no programa real. O desenho ficou 3,7 vezes mais rápido, porque só o que muda é refeito. São 19.688 falas gravadas, todas com o mesmo volume. O código das telas foi dividido em seis partes. Passam 101 testes automáticos.
 
+**Registro no console.** Fotos da versão infantil no SF3000, no mesmo dia.
+
+| Ao ligar | Meu Guri, na última fase |
+|---|---|
+| ![Console SF3000 sobre o teclado de um notebook, com a abertura do Comunica: o logo e o mascote Guri de coroa e capa](../app-light/docs/imagens/console-abertura.jpg) | ![Console SF3000 com a tela Meu Guri: Guri Supremo, fase 10 de 10, 21 frases e 50 desafios](../app-light/docs/imagens/console-meu-guri.jpg) |
+
 **Ver:** [estudo de esforço](../app-light/docs/ESTUDO-ESFORCO.md) e [o que mudou](../app-light/CHANGELOG.md)
 
 ### 24/12/2026: páginas do projeto consertadas
