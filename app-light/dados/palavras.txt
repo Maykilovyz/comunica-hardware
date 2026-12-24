@@ -2,23 +2,45 @@
 # Linha comum:   Palavra | figura | forma feminina        (figura e feminina são opcionais)
 # [categoria] Nome | figura      palavras de uma categoria
 # [depois] palavra               o que o app sugere depois dessa palavra ("inicio" = começo, "*" = qualquer outra)
+#                                "Não quero" usa a lista de "quero", e assim por diante
+# [respostas]                    faladas na hora quando a frase está vazia, sem precisar de "Falar"
+# [rapidas]                      frases prontas da segunda página do começo; o uso troca as que a pessoa não fala
+# [chamar]                     o que a campainha diz (pode ter o nome de alguém: "Ana, venha aqui")
 # [frases]                       Nome no botão | figura | o que é falado | falado no feminino
 # Na Roda, as 4 primeiras ficam em cima, direita, baixo e esquerda; as 4 seguintes, nas diagonais.
 # Palavra nova só tem voz natural depois de rodar ferramentas/gerar_vozes.py no computador.
 
-[categoria] Básico | balao
+[categoria] Básico | eu
 Eu | eu
 Quero | quero
 Preciso | preciso
 Estou | estou
 Você | voce
 Gosto | gosto
+Vou | vou
 Não | nao
-Sim | sim
-Por favor | porfavor
-Obrigado | coracao | Obrigada
-Pare | pare
+Não quero | naoquero
+Não gosto | naogosto
+Não estou | naoquero
 Mais | mais-p
+
+[categoria] Conversa | balao
+Oi | oi
+Tchau | tchau
+Bom dia | hoje
+Boa tarde | calor
+Boa noite | sono
+Tudo bem? | bem
+Obrigado | coracao | Obrigada
+Por favor | porfavor
+Desculpa | desculpa
+Espere | esperar
+Não entendi | naoentendi
+Pode repetir? | repetir
+Que bom! | feliz
+Não sei | sei
+Talvez | talvez
+Te amo | gosto
 
 [categoria] Cuidados | agua
 Água | agua
@@ -29,6 +51,12 @@ Descansar | descansar
 Dormir | dormir
 Remédio | remedio
 Mudar de posição | posicao
+Tomar banho | banho
+Escovar os dentes | escova
+Trocar de roupa | roupa
+Sentar | sentar
+Deitar | deitar
+Levantar | levantar
 
 [categoria] Sentimentos | feliz
 Bem | bem
@@ -42,6 +70,11 @@ Com medo | medo
 Com frio | frio
 Com calor | calor
 Bravo | bravo | Brava
+Com sono | sono
+Preocupado | medo | Preocupada
+Enjoado | enjoo | Enjoada
+Com saudade | gosto
+Sozinho | eu | Sozinha
 
 [categoria] Pessoas | pessoas
 Mãe | mae
@@ -61,16 +94,24 @@ Braço | braco
 Dente | dente
 Garganta | garganta
 Peito | peito
+Mão | mao
+Pé | pe
+Ouvido | ouvido
+Olho | olho
 
 [categoria] Comida | comida
+Água | agua
+Café | cafe
 Pão | pao
 Fruta | fruta
 Suco | suco
 Leite | leite
-Maçã | maca
-Banana | banana
-Café | cafe
 Arroz | arroz
+Feijão | feijao
+Carne | carne
+Banana | banana
+Maçã | maca
+Doce | doce
 
 [categoria] Lugares | casa
 Casa | casa
@@ -78,15 +119,34 @@ Escola | escola
 Quarto | quarto
 Hospital | hospital
 Parque | parque
-Sair | sair
+Rua | passear
+Mercado | mercado
+Trabalho | trabalho
 
 [categoria] Atividades | brincar
-Brincar | brincar
 Assistir | assistir
 Ouvir música | musica
+Conversar | balao
 Passear | passear
+Sair | sair
+Brincar | brincar
+Jogar | jogar
+Ler | livros
 Desenhar | desenhar
-Dormir | dormir
+Ficar sozinho | eu | Ficar sozinha
+
+[categoria] Coisas | celular
+Celular | celular
+Televisão | assistir
+Óculos | oculos
+Cobertor | cobertor
+Travesseiro | dormir
+Roupa | roupa
+Cadeira | sentar
+Luz | luz
+Janela | janela
+Porta | sair
+Ventilador | ventilador
 
 [categoria] Perguntas | pergunta
 O quê? | pergunta
@@ -95,6 +155,8 @@ Onde? | onde
 Quando? | quando
 Por quê? | sei
 Posso? | pode
+Que horas são? | depois
+O que é isso? | pergunta
 
 [categoria] Tempo | quando
 Agora | agora
@@ -105,14 +167,62 @@ Mais | mais-p
 Acabou | acabou
 
 [depois] inicio
-Eu | eu
-Quero | quero
-Preciso | preciso
-Estou | estou
-Você | voce
-Não | nao
 Sim | sim
+Quero | quero
+Não | nao
+Estou | estou
+Preciso | preciso
+Pode | pode
 Pare | pare
+Não quero | naoquero
+Eu | eu
+Você | voce
+Gosto | gosto
+Vou | vou
+Não gosto | naogosto
+Não estou | naoquero
+
+[respostas]
+Sim | sim
+Não | nao
+Pare | pare
+Oi | oi
+Tchau | tchau
+Bom dia | hoje
+Boa tarde | calor
+Boa noite | sono
+Tudo bem? | bem
+Obrigado | coracao | Obrigada
+Por favor | porfavor
+Desculpa | desculpa
+Espere | esperar
+Não entendi | naoentendi
+Pode repetir? | repetir
+Que bom! | feliz
+Não sei | sei
+Talvez | talvez
+Te amo | gosto
+O quê? | pergunta
+Quem? | quem
+Onde? | onde
+Quando? | quando
+Por quê? | sei
+Posso? | pode
+Que horas são? | depois
+O que é isso? | pergunta
+
+[chamar]
+Por favor, venha aqui
+
+[rapidas]
+Obrigado | coracao | Obrigada
+Não entendi | naoentendi
+Espere, por favor | esperar
+Tudo bem? | bem
+Oi | oi
+Preciso de ajuda | ajuda
+Tchau | tchau
+Bom dia | hoje
 
 [depois] eu
 Quero | quero
@@ -133,14 +243,21 @@ Gosta | gosto
 Água | agua
 Comer | comer
 Banheiro | banheiro
+Assistir | assistir
 Descansar | descansar
 Dormir | dormir
 Sair | sair
-Brincar | brincar
+Café | cafe
+Tomar banho | banho
 Ouvir música | musica
-Assistir | assistir
+Mudar de posição | posicao
+Celular | celular
 Passear | passear
-Desenhar | desenhar
+Conversar | balao
+Deitar | deitar
+Sentar | sentar
+Brincar | brincar
+Ficar sozinho | eu | Ficar sozinha
 
 [depois] quer
 Água | agua
@@ -156,6 +273,12 @@ Banheiro | banheiro
 Remédio | remedio
 Descansar | descansar
 Mudar de posição | posicao
+Tomar banho | banho
+Escovar os dentes | escova
+Trocar de roupa | roupa
+Óculos | oculos
+Cobertor | cobertor
+Celular | celular
 
 [depois] estou
 Bem | bem
@@ -164,10 +287,16 @@ Com fome | fome
 Cansado | cansado | Cansada
 Com sede | sede
 Feliz | feliz
-Triste | triste
-Com medo | medo
 Com frio | frio
 Com calor | calor
+Triste | triste
+Com medo | medo
+Com sono | sono
+Bravo | bravo | Brava
+Preocupado | medo | Preocupada
+Enjoado | enjoo | Enjoada
+Com saudade | gosto
+Sozinho | eu | Sozinha
 
 [depois] está
 Bem | bem
@@ -184,13 +313,20 @@ Na perna | perna
 No braço | braco
 No dente | dente
 No peito | peito
+Na mão | mao
+No pé | pe
+No ouvido | ouvido
+No olho | olho
 
 [depois] comer
 Pão | pao
 Fruta | fruta
-Maçã | maca
-Banana | banana
 Arroz | arroz
+Carne | carne
+Banana | banana
+Maçã | maca
+Doce | doce
+Feijão | feijao
 
 [depois] gosto
 Brincar | brincar
@@ -228,8 +364,16 @@ Preciso | preciso
 [depois] pode
 Me ajudar | ajuda
 Repetir | repetir
-Esperar | esperar
 Vir aqui | vir
+Esperar | esperar
+Apagar a luz | luz
+Acender a luz | luz
+Abrir a janela | janela
+Fechar a janela | janela
+Ligar a televisão | assistir
+Falar mais devagar | esperar
+Abaixar o som | musica
+Me virar | posicao
 
 [depois] *
 Por favor | porfavor
@@ -254,6 +398,23 @@ Obrigado | coracao | Obrigado | Obrigada
 Mãe | mae | Quero a minha mãe
 Casa | casa | Quero ir para casa
 Música | musica | Quero ouvir música
+Não entendi | naoentendi | Não entendi. Pode repetir, por favor?
+Espere | esperar | Espere um pouco. Eu ainda estou escrevendo.
+Bom dia | hoje | Bom dia! Tudo bem?
+Boa noite | sono | Boa noite, até amanhã
+Dói muito | dor | Está doendo muito
+Não foi isso | nao | Não foi isso que eu quis dizer
+Apresentar | oi | Oi! Eu falo com este aparelho. Espere um pouco a minha resposta, por favor.
+Eu entendo | entendi | Eu entendo tudo o que você fala. Só preciso de tempo para responder.
+Fale comigo | balao | Pode falar direto comigo, por favor
+Frio | frio | Estou com frio. Quero um cobertor.
+Calor | calor | Estou com calor. Pode ligar o ventilador?
+Luz | luz | Pode apagar a luz, por favor?
+Barulho | ouvido | Tem muito barulho aqui
+Sozinho | eu | Quero ficar um pouco sozinho | Quero ficar um pouco sozinha
+Telefone | celular | Quero ligar para a minha família
+Horas | depois | Que horas são?
+Te amo | gosto | Eu te amo
 
 [desafios]
 Você está com sede. O que você quer dizer? | agua | Eu, Quero, Água

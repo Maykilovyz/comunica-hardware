@@ -191,21 +191,44 @@ API uint8_t retro_load_game(const struct jogo *j) {
   return 1;
 }
 
+/* Quanto o aparelho gasta, em microssegundos. Vai para o diagnostico.txt: é a única medida feita no console de verdade. */
+static struct { const char *nome; long n, soma, maior; } GASTO[3] = { { "desenhar", 0, 0, 0 }, { "mandar a imagem", 0, 0, 0 }, { "som", 0, 0, 0 } };
+static long agora_us(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (t.tv_sec % 1000000) * 1000 + t.tv_nsec / 1000; }
+static void mede_gasto(int k, long desde) {
+  long d = agora_us() - desde;
+  GASTO[k].n++; GASTO[k].soma += d;
+  if (d > GASTO[k].maior) GASTO[k].maior = d;
+}
+static void registra_gasto(void) {
+  for (int k = 0; k < 3; k++) if (GASTO[k].n) registra("%s: %ld vezes, média %ld us, maior %ld us", GASTO[k].nome, GASTO[k].n, GASTO[k].soma / GASTO[k].n, GASTO[k].maior);
+}
+
 API void retro_run(void) {
   static int quadro, reenvio, longo;
   static struct timespec ini;
   static int16_t som[TAXA / QPS * 2];
   unsigned d, b;
   le_botoes(&d, &b);
+  long t0 = agora_us();
   telas_quadro(d, b);
   /* O driver pode descartar um quadro se o anterior ainda não saiu: repete algumas vezes e depois de vez em quando. */
-  if (telas_mudou()) reenvio = 8;
-  if (cb_video && (reenvio > 0 || quadro % 30 == 0)) { cb_video(tela, LARG, ALT, LARG * 2); if (reenvio) reenvio--; }
+  if (telas_mudou()) { reenvio = 8; mede_gasto(0, t0); }
+  if (cb_video && (reenvio > 0 || quadro % 30 == 0)) {
+    t0 = agora_us();
+    cb_video(tela, LARG, ALT, LARG * 2);
+    if (reenvio) reenvio--;
+    mede_gasto(1, t0);
+  }
+  t0 = agora_us();
   v_mistura(som, TAXA / QPS);
+  if (v_falando()) mede_gasto(2, t0);
   if (cb_som) cb_som(som, TAXA / QPS);
   else if (cb_som1) for (int i = 0; i < TAXA / QPS; i++) cb_som1(som[2 * i], som[2 * i + 1]);
 
   if (quadro == 0) clock_gettime(CLOCK_MONOTONIC, &ini);
+  static int medir;
+  if (quadro == 3600 || quadro == 36000) medir = 1; /* com 1 e com 10 minutos de uso */
+  if (medir && !v_falando()) { medir = 0; registra_gasto(); if (reg) fsync(fileno(reg)); }
   if (++quadro == 300) {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
@@ -215,7 +238,7 @@ API void retro_run(void) {
   }
 }
 
-API void retro_unload_game(void) { v_para(); dados_salva_ajustes(); registra("fechado pelo menu"); }
+API void retro_unload_game(void) { v_para(); dados_salva_ajustes(); dados_salva_uso(); registra_gasto(); registra("fechado pelo menu"); }
 API void retro_reset(void) { telas_inicia(); }
 API unsigned retro_get_region(void) { return 0; }
 API uint8_t retro_load_game_special(unsigned t, const void *i, size_t n) { (void)t; (void)i; (void)n; return 0; }

@@ -10,6 +10,8 @@ mae | pessoa | woman | Woman
 pai | pessoa | man | Man
 vovo-ela | pessoa | elderly_woman | Old woman
 vovo-ele | pessoa | elderly | Old man
+irmao | pessoa | boy | Boy
+irma | pessoa | girl | Girl
 amigo | pessoa | group | Boy + Girl
 professor | pessoa | school | Woman teacher
 medico | pessoa | stethoscope | Health worker
@@ -43,6 +45,15 @@ vir | acao | my_location | Backhand index pointing down
 posicao | acao | airline_seat_recline_extra | Seat
 colo | acao | escalator_warning | Person feeding baby
 abraco | acao | diversity_1 | Hugging face
+escova | acao | dentistry | Toothbrush
+roupa | acao | apparel | T-shirt
+sentar | acao | chair_alt | Chair
+deitar | acao | airline_seat_flat | Bed
+levantar | acao | arrow_upward | Person standing
+dancar | acao | nightlife | Woman dancing
+boneca | acao | face_3 | Nesting dolls
+xixi | acao | water_medium | Sweat droplets
+coco | acao | wc | Pile of poo
 
 feliz | sentimento | sentiment_very_satisfied | Grinning face with smiling eyes
 bem | sentimento | thumb_up | Thumbs up
@@ -56,6 +67,7 @@ sono | sentimento | bedtime | Sleeping face
 cansado | sentimento | battery_low | Yawning face
 frio | sentimento | ac_unit | Cold face
 calor | sentimento | sunny | Hot face
+enjoo | sentimento | sick | Nauseated face
 
 agua | coisa | water_drop | Droplet
 comida | coisa | restaurant | Fork and knife with plate
@@ -67,6 +79,17 @@ suco | coisa | local_drink | Beverage box
 leite | coisa | glass_cup | Glass of milk
 cafe | coisa | local_cafe | Hot beverage
 arroz | coisa | rice_bowl | Cooked rice
+feijao | coisa | grain | Beans
+carne | coisa | kebab_dining | Cut of meat
+doce | coisa | cake | Candy
+biscoito | coisa | cookie | Cookie
+sorvete | coisa | icecream | Soft ice cream
+celular | coisa | mobile | Mobile phone
+oculos | coisa | eyeglasses | Glasses
+cobertor | coisa | blanket | Scarf
+luz | coisa | light | Light bulb
+janela | coisa | window | Window
+ventilador | coisa | mode_fan | Wind face
 remedio | coisa | pill | Pill
 cabeca | coisa | neurology | Brain
 barriga | coisa | gastroenterology | Nauseated face
@@ -77,6 +100,8 @@ dente | coisa | dentistry | Tooth
 garganta | coisa | ent | Tongue
 peito | coisa | pulmonology | Lungs
 ouvido | coisa | hearing | Ear
+mao | coisa | back_hand | Hand with fingers splayed
+olho | coisa | visibility | Eye
 pe | coisa | podiatry | Foot
 
 casa | lugar | home | House
@@ -84,11 +109,18 @@ escola | lugar | school | School
 quarto | lugar | bedroom_child | Bed
 hospital | lugar | local_hospital | Hospital
 parque | lugar | park | Playground slide
+mercado | lugar | shopping_cart | Shopping cart
+trabalho | lugar | work | Briefcase
 banheiro | lugar | wc | Toilet
 onde | lugar | location_on | Round pushpin
 
 sim | conversa | check_circle | Check mark button
 nao | conversa | cancel | Cross mark
+naoquero | conversa | do_not_touch | Person gesturing no
+naogosto | conversa | thumb_down | Thumbs down
+naoentendi | conversa | not_listed_location | Confused face
+talvez | conversa | balance | Person shrugging
+olhar | conversa | visibility | Eyes
 ajuda | conversa | support | Ring buoy
 pare | conversa | front_hand | Raised hand
 balao | conversa | sms | Speaking head
@@ -132,3 +164,4 @@ i-botao | - | touch_app
 i-proximo | - | arrow_forward
 i-guri | - | pets
 i-espaco | - | space_bar
+i-chamar | - | notifications_active

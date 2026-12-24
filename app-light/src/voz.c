@@ -105,7 +105,20 @@ const char *v_escrita(const char *t) {
   return a.f && a.f->texto && a.f->texto < B[a.b].tam_escritos ? B[a.b].escritos + a.f->texto : NULL;
 }
 
-void v_para(void) { fila_n = 0; som_n = som_i = 0; pausa = 0; }
+/* Campainha de duas notas, feita na hora (não ocupa lugar no cartão). Cada nota é um oscilador de contas inteiras. */
+static struct { int resta, a, b, vol, coef; } sino;
+static void nota(int coef, int seno) { sino.a = 0; sino.b = -seno; sino.coef = coef; sino.vol = 32767; }
+static int sino_amostra(void) {
+  if (sino.resta == 25000) nota(32192, 3060);  /* 659 Hz: 2cos e sen em 1/16384 */
+  if (sino.resta == 16500) nota(32404, 2434);  /* 523 Hz */
+  int y = (int)((int64_t)sino.coef * sino.a >> 14) - sino.b;
+  sino.b = sino.a; sino.a = y;
+  if (!(sino.resta & 15)) sino.vol -= sino.vol >> 8;
+  sino.resta--;
+  return (int)((int64_t)y * sino.vol >> 15) * 3 / 2;
+}
+
+void v_para(void) { fila_n = 0; som_n = som_i = 0; pausa = 0; sino.resta = 0; }
 
 static void enfileira(Achada a) {
   if (a.f && fila_n < MAX_FILA) fila[(fila_ini + fila_n++) % MAX_FILA] = a;
@@ -152,9 +165,12 @@ void v_fala(const char *texto) {
   }
 }
 
-int v_falando(void) { return fila_n > 0 || som_i < som_n; }
+void v_campainha(const char *texto) { v_fala(texto); sino.resta = 25000; }
+
+int v_falando(void) { return fila_n > 0 || som_i < som_n || sino.resta > 0; }
 
 static int proxima(void) { /* próxima amostra em 22050 Hz */
+  if (sino.resta > 0) return sino_amostra();
   if (pausa > 0) { pausa--; return 0; }
   if (som_i >= som_n) {
     if (!fila_n) return 0;
